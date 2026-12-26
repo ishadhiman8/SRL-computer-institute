@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Exact Brand Palette from SRL Computer Institute Logo */
+  --color-navy-950: #0a1933;
+  --color-navy-900: #11284d;
+  --color-navy-800: #183768;
+  --color-navy-700: #1f4885;
+  --color-brand-600: #0e79b8;
+  --color-brand-500: #149bd7;
+  --color-gold-600: #9f8142;
+  --color-gold-500: #b29556;
+  --color-gold-400: #c8a762;
+  --color-sky-50: #f3f8fd;
+  --color-sky-100: #e6f2fb;
+  --color-sky-200: #cbe2f5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.bg-grid-soft {
+  background-image:
+    linear-gradient(to right, rgba(17, 40, 77, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 121, 184, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #11284d 0%, #0e79b8 55%, #149bd7 100%);
+}
+
+.text-brand-gradient {
+  background: linear-gradient(95deg, #0e79b8 0%, #149bd7 60%, #2ab2ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
