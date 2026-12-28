@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Bell,
   BookOpen,
-  Calendar,
   ChevronLeft,
   ChevronRight,
   ClipboardEdit,
@@ -13,13 +12,12 @@ import {
   GraduationCap,
   Laptop,
   LogIn,
-  MonitorPlay,
   ShieldCheck,
   UserCheck,
 } from 'lucide-react';
 import { COURSES } from '../data/courses';
 import { INSTITUTE_INFO } from '../data/institute';
-import { EVENTS_NEWS, GALLERY_ITEMS, TESTIMONIALS } from '../data/community';
+import { GALLERY_ITEMS, TESTIMONIALS } from '../data/community';
 import SectionHeading from '../components/SectionHeading';
 import CourseCard from '../components/CourseCard';
 import CourseModal from '../components/CourseModal';
@@ -98,7 +96,6 @@ export default function HomePage() {
 
   const visibleCourses = COURSES.filter((c) => c.featured).slice(0, 3);
 
-  const latestEvents = EVENTS_NEWS.slice(0, 3);
   const previewGallery = GALLERY_ITEMS.slice(0, 3);
 
   return (
@@ -128,7 +125,7 @@ export default function HomePage() {
       </div>
 
       {/* Full-Screen Single-Image Hero Section */}
-      <section className="relative w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[calc(100vh-148px)] flex items-center overflow-hidden bg-[#11284d]">
+      <section className="relative w-full min-h-[500px] sm:min-h-[560px] lg:min-h-[calc(100vh-116px)] flex items-center overflow-hidden bg-[#11284d]">
         {/* Full-bleed background photograph */}
         <img
           src="/images/hero-lab.jpg"
@@ -139,15 +136,15 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#11284d]/92 via-[#11284d]/72 to-[#11284d]/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#11284d]/65 via-transparent to-transparent" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-            <div className="max-w-5xl space-y-6 animate-fade-up">
+            <div className="max-w-5xl space-y-5 sm:space-y-6 animate-fade-up">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-[#c8a762]/45 text-xs font-semibold text-sky-100">
                 <span className="w-2 h-2 rounded-full bg-[#c8a762] animate-pulse" />
                 <span>Admissions Open • New Batches Starting Soon</span>
               </div>
 
-              <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.45rem] xl:text-[3.2rem] font-extrabold text-white tracking-tight leading-[1.12] lg:whitespace-nowrap">
+              <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.45rem] xl:text-[3.2rem] font-extrabold text-white tracking-tight leading-[1.12] xl:whitespace-nowrap">
                 Career-Ready{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4fc3f7] via-[#7dd3fc] to-[#e2c275]">
                   Computer &amp; IT
@@ -155,7 +152,7 @@ export default function HomePage() {
                 Education
               </h1>
 
-              <p className="text-sm sm:text-base xl:text-lg text-slate-100/90 leading-relaxed max-w-4xl xl:whitespace-nowrap">
+              <p className="text-sm sm:text-base xl:text-lg text-slate-100/90 leading-relaxed max-w-4xl 2xl:whitespace-nowrap">
                 1-Year ADCA &amp; PGDCA diplomas and NIELIT CCC digital literacy with 100% practical training.
               </p>
 
@@ -213,12 +210,14 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-              <SectionHeading
-                align="left"
-                badge="Student Zone Portal"
-                title="Online Services, Verification & Exam Desk"
-                subtitle="Admissions, registration lookup, certificate verification, admit cards, and CBT exams."
-              />
+              <div className="min-w-0 flex-1">
+                <SectionHeading
+                  align="left"
+                  badge="Student Zone Portal"
+                  title="Online Services, Verification & Exam Desk"
+                  subtitle="Admissions, registration lookup, certificate verification, admit cards, and CBT exams."
+                />
+              </div>
               <Link
                 to="/student-zone/verify-registration"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e79b8] hover:text-[#11284d] shrink-0"
@@ -380,12 +379,14 @@ export default function HomePage() {
       <section className="py-9 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <SectionHeading
-              align="left"
-              badge="Campus Gallery"
-              title="Labs, Classrooms & Convocation Moments"
-              subtitle="Take a look inside our smart lecture halls, hardware workshops, and student events."
-            />
+            <div className="min-w-0 flex-1">
+              <SectionHeading
+                align="left"
+                badge="Campus Gallery"
+                title="Labs, Classrooms & Convocation Moments"
+                subtitle="Take a look inside our smart lecture halls, hardware workshops, and student events."
+              />
+            </div>
             <div className="flex items-center gap-3 shrink-0">
 
               <Link

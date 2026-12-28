@@ -23,29 +23,30 @@ export default function CourseModal({ course, onClose }) {
         className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#cbe2f5] animate-fade-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative h-48 sm:h-56 overflow-hidden">
-          <img src={course.image} alt={course.title} className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#11284d] via-[#11284d]/45 to-transparent" />
+        <div className="relative aspect-[16/9] overflow-hidden bg-white border-b border-[#cbe2f5]">
+          <img src={course.image} alt={course.title} className="w-full h-full object-contain" />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close course syllabus"
-            className="absolute top-4 right-4 p-2 rounded-full bg-white/90 hover:bg-white text-[#11284d] shadow-md cursor-pointer"
+            className="absolute top-3 right-3 p-2 rounded-full bg-white/95 hover:bg-white text-[#11284d] border border-[#cbe2f5] shadow-md cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
-          <div className="absolute bottom-4 left-6 right-6 text-white">
-            <div className="flex items-center gap-2 mb-1.5">
-              <span className="font-mono text-xs px-2 py-0.5 rounded bg-gradient-to-r from-[#0e79b8] to-[#149bd7] text-white">
-                {course.code}
-              </span>
-              <span className="text-xs text-[#e6f2fb] font-medium">{course.level}</span>
-            </div>
-            <h3 className="font-display text-xl sm:text-2xl font-bold leading-snug">{course.title}</h3>
-          </div>
         </div>
 
         <div className="p-6 sm:p-8 space-y-6">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded bg-gradient-to-r from-[#0e79b8] to-[#149bd7] text-white">
+                {course.code}
+              </span>
+              <span className="text-xs text-[#0e79b8] font-semibold">{course.level}</span>
+            </div>
+            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#11284d] leading-snug">
+              {course.title}
+            </h3>
+          </div>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">{course.summary}</p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

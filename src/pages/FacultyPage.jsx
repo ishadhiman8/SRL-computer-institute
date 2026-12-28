@@ -72,7 +72,7 @@ export default function FacultyPage() {
       />
 
       {/* Faculty & Lab Training Teams */}
-      <section className="py-12 sm:py-16 bg-white">
+      <section className="py-8 sm:py-10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="rounded-3xl bg-[#f3f8fd] border border-[#cbe2f5] p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-8 space-y-2.5">
@@ -107,11 +107,11 @@ export default function FacultyPage() {
             {visibleFaculty.map((member, idx) => (
               <Reveal key={member.id} delay={idx * 60}>
                 <article className="h-full bg-white rounded-2xl border border-[#cbe2f5] overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#11284d]/5 transition-all flex flex-col">
-                  <div className="relative h-56 bg-[#f3f8fd] overflow-hidden">
+                  <div className="relative aspect-[16/10] bg-[#f3f8fd] overflow-hidden">
                     <img
                       src={member.image}
                       alt={`${member.department} Lab`}
-                      className="w-full h-full object-cover object-center"
+                      className="w-full h-full object-cover object-[50%_20%]"
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#11284d]/80 via-[#11284d]/15 to-transparent" />
@@ -174,11 +174,11 @@ export default function FacultyPage() {
                 key={space.title}
                 className="h-full bg-white rounded-2xl border border-[#cbe2f5] overflow-hidden shadow-xs flex flex-col"
               >
-                <div className="relative h-44 bg-[#e6f2fb] overflow-hidden">
+                <div className="relative aspect-[16/10] bg-[#e6f2fb] overflow-hidden">
                   <img
                     src={space.image}
                     alt={space.title}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-[50%_20%]"
                     loading="lazy"
                   />
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#11284d]/90 text-[#c8a762] text-[11px] font-bold">

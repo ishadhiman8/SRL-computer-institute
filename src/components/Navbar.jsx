@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Phone,
   Clock,
-  ShieldCheck,
   Menu,
   X,
   LogIn,
@@ -49,35 +48,12 @@ const NAV_ITEMS = [
     ],
   },
   {
-    label: 'Course We Provide',
-    shortLabel: 'Courses',
-    to: '/courses',
-    icon: BookOpen,
-    matchPrefix: '/courses',
-    children: [
-      { label: 'All Courses', to: '/courses' },
-      { label: 'PGDCA', to: '/courses/diploma#pgdca' },
-      { label: 'CCC', to: '/courses/nielit#ccc' },
-      { label: 'ADCA', to: '/courses/diploma#adca' },
-    ],
+    label: 'Courses', to: '/courses', icon: BookOpen
   },
 
   { label: 'Faculty', to: '/faculty', icon: Users },
-  {
-    label: 'Student Zone',
-    to: '/admission',
-    icon: GraduationCap,
-    matchRoutes: STUDENT_ROUTES,
-    children: [
-      { label: 'Admission Enquiry', to: '/admission' },
-      { label: 'Verify Registration', to: '/student-zone/verify-registration' },
-      { label: 'Verify Certificate', to: '/student-zone/verify-certificate' },
-      { label: 'Download Admit Card', to: '/student-zone/admit-card' },
-      { label: 'Exam Enroll Form', to: '/student-zone/exam-enroll' },
-      { label: 'Online Exam', to: '/student-zone/online-exam' },
-    ],
-  },
-  { label: 'Campus Photo Gallery', shortLabel: 'Gallery', to: '/gallery', icon: Image },
+  { label: 'Student Zone', to: '/admission', icon: GraduationCap, matchRoutes: STUDENT_ROUTES },
+  { label: 'Gallery', shortLabel: 'Gallery', to: '/gallery', icon: Image },
   { label: 'FAQ', to: '/faq', icon: HelpCircle },
   { label: 'Contact Us', to: '/contact', icon: Phone },
 ];
@@ -162,49 +138,23 @@ export default function Navbar() {
               {INSTITUTE_INFO.timings}
             </span>
           </div>
-
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            <Link
-              to="/student-zone/verify-registration"
-              className="hidden md:inline-flex items-center gap-1 text-sky-200 hover:text-white transition-colors"
-            >
-              <span>Verify Registration</span>
-            </Link>
-            <span className="hidden md:inline text-white/25">|</span>
-            <Link
-              to="/student-zone/verify-certificate"
-              className="inline-flex items-center gap-1.5 text-sky-200 hover:text-white font-medium transition-colors"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-[#c8a762]" />
-              <span className="hidden sm:inline">Verify Certificate</span>
-              <span className="sm:hidden">Verify ID</span>
-            </Link>
-            <span className="hidden sm:inline text-white/25">|</span>
-            <Link
-              to="/student-zone/admit-card"
-              className="hidden sm:inline-flex items-center gap-1 text-white font-semibold hover:text-[#c8a762] transition-colors"
-            >
-              <span>Admit Card</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
         </div>
       </div>
 
       {/* Main Brand Identity Bar */}
       <div className="bg-white border-b border-[#cbe2f5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 group">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[60px] flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 group">
             <img
               src="/images/srl-emblem.png"
               alt="SRL Computer Institute Logo"
-              className="h-9 sm:h-11 w-auto object-contain group-hover:scale-105 transition-transform shrink-0"
+              className="h-8 sm:h-11 w-auto object-contain group-hover:scale-105 transition-transform shrink-0"
             />
             <div className="leading-tight min-w-0">
-              <div className="font-display font-extrabold text-sm sm:text-lg text-[#11284d] tracking-tight truncate">
+              <div className="font-display font-extrabold text-[13px] sm:text-lg text-[#11284d] tracking-tight truncate">
                 SRL COMPUTER INSTITUTE
               </div>
-              <div className="text-[8.5px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#b29556] truncate">
+              <div className="text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[#b29556] truncate">
                 Skills • Technology • Education
               </div>
             </div>
@@ -294,8 +244,8 @@ export default function Navbar() {
                   end={item.to === '/'}
                   onClick={() => setActiveDesktopMenu(null)}
                   className={`inline-flex items-center gap-1 xl:gap-1.5 px-1.5 xl:px-3 py-2 rounded-xl text-[11px] xl:text-[13px] font-semibold whitespace-nowrap transition-all duration-200 ${active
-                      ? 'bg-[#0e79b8] text-[#fde68a] shadow-xs'
-                      : 'text-white hover:bg-[#0e79b8] hover:text-[#fde68a]'
+                    ? 'bg-[#0e79b8] text-[#fde68a] shadow-xs'
+                    : 'text-white hover:bg-[#0e79b8] hover:text-[#fde68a]'
                     }`}
                 >
                   {Icon && (
@@ -328,13 +278,13 @@ export default function Navbar() {
                 onMouseEnter={() => setActiveDesktopMenu(item.label)}
                 onMouseLeave={() => setActiveDesktopMenu(null)}
               >
-                <button
-                  type="button"
+                <Link
+                  to={item.to}
                   aria-expanded={isOpen}
-                  onClick={() => setActiveDesktopMenu(isOpen ? null : item.label)}
+                  onClick={() => setActiveDesktopMenu(null)}
                   className={`inline-flex items-center gap-1 xl:gap-1.5 px-1.5 xl:px-3 py-2 rounded-xl text-[11px] xl:text-[13px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${active || isOpen
-                      ? 'bg-[#0e79b8] text-[#fde68a] shadow-xs'
-                      : 'text-white hover:bg-[#0e79b8] hover:text-[#fde68a]'
+                    ? 'bg-[#0e79b8] text-[#fde68a] shadow-xs'
+                    : 'text-white hover:bg-[#0e79b8] hover:text-[#fde68a]'
                     }`}
                 >
                   {Icon && (
@@ -357,7 +307,7 @@ export default function Navbar() {
                     className={`w-3.5 h-3.5 shrink-0 transition-transform ${isOpen ? 'rotate-180 text-[#fde68a]' : 'text-sky-200'
                       }`}
                   />
-                </button>
+                </Link>
 
                 {isOpen && (
                   <div className={`absolute ${alignRight ? 'right-0' : 'left-0'} top-full pt-1.5 z-50 w-64`}>
@@ -368,8 +318,8 @@ export default function Navbar() {
                           to={sub.to}
                           onClick={() => setActiveDesktopMenu(null)}
                           className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium transition-colors ${`${location.pathname}${location.search}` === sub.to
-                              ? 'bg-[#e6f2fb] text-[#0e79b8] font-semibold'
-                              : 'text-slate-700 hover:bg-[#f3f8fd] hover:text-[#0e79b8]'
+                            ? 'bg-[#e6f2fb] text-[#0e79b8] font-semibold'
+                            : 'text-slate-700 hover:bg-[#f3f8fd] hover:text-[#0e79b8]'
                             }`}
                         >
                           <ArrowRight className="w-3 h-3 text-[#0e79b8] shrink-0" />
@@ -396,15 +346,6 @@ export default function Navbar() {
             <Menu className="w-5 h-5" />
           </button>
         </nav>
-      </div>
-
-      {/* Centered Welcome Strip */}
-      <div className="hidden lg:block bg-[#f3f8fd] border-b border-[#cbe2f5]">
-        <div className="max-w-7xl mx-auto px-4 py-1 text-center text-xs font-bold tracking-wide text-[#11284d]">
-          Welcome to <span className="text-[#0e79b8]">SRL Computer Institute</span>
-          <span className="mx-2 text-[#b29556]">•</span>
-          <span className="font-semibold text-slate-600">Skills • Technology • Education</span>
-        </div>
       </div>
 
       {/* Right-Side Mobile Navigation Drawer (Sections with Expandable Dropdowns) */}
@@ -457,8 +398,8 @@ export default function Navbar() {
                       end={item.to === '/'}
                       onClick={() => setOpenKey(null)}
                       className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${active
-                          ? 'bg-[#e6f2fb] text-[#0e79b8]'
-                          : 'text-[#11284d] hover:bg-[#f3f8fd]'
+                        ? 'bg-[#e6f2fb] text-[#0e79b8]'
+                        : 'text-[#11284d] hover:bg-[#f3f8fd]'
                         }`}
                     >
                       {Icon && <Icon className="w-4 h-4 text-[#0e79b8] shrink-0" />}
@@ -480,8 +421,8 @@ export default function Navbar() {
                         )
                       }
                       className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${active || isExpanded
-                          ? 'bg-[#e6f2fb] text-[#0e79b8]'
-                          : 'text-[#11284d] hover:bg-[#f3f8fd]'
+                        ? 'bg-[#e6f2fb] text-[#0e79b8]'
+                        : 'text-[#11284d] hover:bg-[#f3f8fd]'
                         }`}
                     >
                       <span className="inline-flex items-center gap-2.5">
@@ -502,8 +443,8 @@ export default function Navbar() {
                             to={sub.to}
                             onClick={() => setOpenKey(null)}
                             className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${`${location.pathname}${location.search}` === sub.to
-                                ? 'bg-[#e6f2fb] text-[#0e79b8] font-semibold'
-                                : 'text-slate-700 hover:bg-[#f3f8fd] hover:text-[#0e79b8]'
+                              ? 'bg-[#e6f2fb] text-[#0e79b8] font-semibold'
+                              : 'text-slate-700 hover:bg-[#f3f8fd] hover:text-[#0e79b8]'
                               }`}
                           >
                             <ArrowRight className="w-3 h-3 text-[#0e79b8] shrink-0" />

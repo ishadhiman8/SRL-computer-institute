@@ -370,13 +370,13 @@ export default function StudentLoginPage() {
                     <p className="text-xs font-semibold text-[#11284d]">
                       Quick Sample Enrollment IDs (Auto-Fill):
                     </p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                       {VERIFIABLE_REGISTRATIONS.map((student) => (
                         <button
                           key={student.regNo}
                           type="button"
                           onClick={() => fillCredentialInputs(student.regNo)}
-                          className="font-mono px-2.5 py-1.5 rounded-lg bg-white border border-[#cbe2f5] text-xs text-[#0e79b8] hover:bg-[#e6f2fb] cursor-pointer"
+                          className="font-mono px-1.5 sm:px-2 py-1.5 rounded-lg bg-white border border-[#cbe2f5] text-[10.5px] sm:text-[11px] text-[#0e79b8] hover:bg-[#e6f2fb] cursor-pointer whitespace-nowrap truncate text-center"
                         >
                           {student.regNo} • {student.studentName.split(' ')[0]}
                         </button>

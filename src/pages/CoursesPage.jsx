@@ -264,11 +264,11 @@ export default function CoursesPage({ streamSlug = null }) {
                       </p>
 
                       {(course.id === 'adca' || course.id === 'pgdca' || course.id === 'dca') && (
-                        <div className="rounded-2xl overflow-hidden border border-[#cbe2f5] bg-white">
+                        <div className="aspect-[16/9] max-w-2xl rounded-2xl overflow-hidden border border-[#cbe2f5] bg-white">
                           <img
                             src={course.image}
                             alt={`${course.title} practical lab program at SRL Computer Institute`}
-                            className="w-full h-auto max-h-[300px] object-cover"
+                            className="w-full h-full object-contain"
                           />
                         </div>
                       )}
@@ -343,13 +343,16 @@ export default function CoursesPage({ streamSlug = null }) {
 
           {/* All Programs Stream Overview Section */}
           {!activeStream && richContent && (
-            <div className="mt-12 space-y-8">
-              <div className="rounded-3xl bg-[#f3f8fd] border border-[#cbe2f5] p-6 sm:p-8 space-y-4">
+            <div className="mt-12 space-y-10">
+              <div className="rounded-3xl bg-[#f3f8fd] border border-[#cbe2f5] p-6 sm:p-8 space-y-5">
                 <div className="space-y-1.5">
-                  <h2 className="font-display font-bold text-xl sm:text-2xl text-[#11284d] xl:whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#cbe2f5] text-[#0e79b8] text-[11px] font-bold uppercase tracking-wider">
+                    Course Standards &amp; Approach
+                  </span>
+                  <h2 className="font-display font-bold text-xl sm:text-2xl text-[#11284d]">
                     {richContent.overviewTitle}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 xl:whitespace-nowrap">
+                  <p className="text-xs sm:text-sm text-slate-600">
                     {richContent.overviewSubtitle}
                   </p>
                 </div>
@@ -363,14 +366,45 @@ export default function CoursesPage({ streamSlug = null }) {
                     </p>
                   ))}
                 </div>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
+                  {[
+                    {
+                      title: '1:1 Lab Systems',
+                      desc: 'Every student works on a dedicated desktop PC throughout daily practical sessions.',
+                    },
+                    {
+                      title: 'Bilingual Study Notes',
+                      desc: 'Printed study sheets and easy explanations in both Hindi and English.',
+                    },
+                    {
+                      title: 'Weekly CBT Practice',
+                      desc: 'Timed online mock tests and practical assignments build real exam confidence.',
+                    },
+                    {
+                      title: 'Verified Certification',
+                      desc: 'Online Registration and Certificate verification available 24x7 via Student Zone.',
+                    },
+                  ].map((item) => (
+                    <div
+                      key={item.title}
+                      className="bg-white rounded-2xl p-4 border border-[#cbe2f5] space-y-1.5"
+                    >
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0" />
+                        <h3 className="font-display font-bold text-sm text-[#11284d]">{item.title}</h3>
+                      </div>
+                      <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <h2 className="font-display font-bold text-xl sm:text-2xl text-[#11284d] xl:whitespace-nowrap">
+                  <h2 className="font-display font-bold text-xl sm:text-2xl text-[#11284d]">
                     {richContent.comparisonTitle}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 xl:whitespace-nowrap">
+                  <p className="text-xs sm:text-sm text-slate-600">
                     {richContent.comparisonSubtitle}
                   </p>
                 </div>
@@ -378,7 +412,7 @@ export default function CoursesPage({ streamSlug = null }) {
                   {richContent.comparisonCards.map((card) => (
                     <div
                       key={card.code}
-                      className="bg-[#f3f8fd] rounded-2xl p-5 border border-[#cbe2f5] flex flex-col justify-between space-y-3"
+                      className="bg-[#f3f8fd] rounded-2xl p-5 border border-[#cbe2f5] flex flex-col justify-between space-y-4"
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
@@ -398,11 +432,85 @@ export default function CoursesPage({ streamSlug = null }) {
                         to={card.path}
                         className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0e79b8] hover:text-[#11284d]"
                       >
-                        <span>Explore Stream Page</span>
+                        <span>View Full Course Details</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   ))}
+                </div>
+              </div>
+
+              {/* Admission Process & Batch Shifts */}
+              <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+                <div className="lg:col-span-7 h-full rounded-3xl bg-[#11284d] text-white p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                  <div className="space-y-3">
+                    <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-[#c8a762]/40 text-[#c8a762] text-[11px] font-bold uppercase tracking-wider">
+                      3-Step Admission Flow
+                    </span>
+                    <h3 className="font-display font-bold text-xl sm:text-2xl">
+                      How to Enroll at SRL Computer Institute
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                      {richContent.admissionPolicy}
+                    </p>
+                  </div>
+                  <div className="grid sm:grid-cols-3 gap-3 pt-1">
+                    {[
+                      { step: '01', title: 'Apply Online', desc: 'Select ADCA, PGDCA, or CCC in Apply Now.' },
+                      { step: '02', title: 'Choose Batch', desc: 'Pick Morning, Forenoon, or Afternoon shift.' },
+                      { step: '03', title: 'Start 1:1 Lab', desc: 'Receive your SRL Reg ID & workstation.' },
+                    ].map((s) => (
+                      <div key={s.step} className="p-3.5 rounded-2xl bg-white/5 border border-white/15 space-y-1">
+                        <span className="font-mono text-xs font-bold text-[#c8a762]">Step {s.step}</span>
+                        <div className="font-display font-bold text-sm text-white">{s.title}</div>
+                        <p className="text-[11px] text-slate-300 leading-snug">{s.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 h-full rounded-3xl bg-[#f3f8fd] border border-[#cbe2f5] p-6 sm:p-8 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <span className="inline-block px-3 py-1 rounded-full bg-white border border-[#cbe2f5] text-[#0e79b8] text-[11px] font-bold uppercase tracking-wider">
+                      Documents &amp; Timings
+                    </span>
+                    <h3 className="font-display font-bold text-xl text-[#11284d]">
+                      Admission Checklist
+                    </h3>
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0 mt-0.5" />
+                        <span>Copy of 10th, 12th, or Graduation marksheet</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0 mt-0.5" />
+                        <span>Aadhaar Card / valid photo identity proof</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0 mt-0.5" />
+                        <span>Two recent passport-size photographs</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0 mt-0.5" />
+                        <span>Campus Hours: Mon – Sat (7:30 AM – 7:00 PM)</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="pt-2 border-t border-[#cbe2f5] flex flex-wrap gap-2">
+                    <Link
+                      to="/student-zone/verify-registration"
+                      className="px-3.5 py-2 rounded-xl bg-white border border-[#cbe2f5] text-xs font-semibold text-[#11284d] hover:bg-[#e6f2fb]"
+                    >
+                      Verify Registration
+                    </Link>
+                    <Link
+                      to="/student-zone/verify-certificate"
+                      className="px-3.5 py-2 rounded-xl bg-white border border-[#cbe2f5] text-xs font-semibold text-[#11284d] hover:bg-[#e6f2fb]"
+                    >
+                      Verify Certificate
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -417,7 +525,7 @@ export default function CoursesPage({ streamSlug = null }) {
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">
                 {activeStream
                   ? activeStream.guidanceText
-                  : 'Our faculty counselors help you pick the right diploma, NIELIT, accounting, or software track.'}
+                  : 'Our faculty counselors help you choose the right ADCA, PGDCA, or NIELIT CCC batch based on your qualification and career goals.'}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

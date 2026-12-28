@@ -50,10 +50,12 @@ export default function Footer() {
               {[
                 { label: 'Home', to: '/' },
                 { label: 'About Us', to: '/about' },
-                { label: 'Courses & Syllabus', to: '/courses' },
-                { label: 'Faculty Directory', to: '/faculty' },
-                { label: 'Campus Gallery', to: '/gallery' },
-                { label: 'Events & Notices', to: '/events' },
+                { label: 'Courses ', to: '/courses' },
+                { label: 'Faculty ', to: '/faculty' },
+                { label: 'Student Zone ', to: '/student zone' },
+                { label: 'Gallery', to: '/gallery' },
+                { label: 'FAQ', to: '/faq' },
+
               ].map((link) => (
                 <li key={link.to}>
                   <Link
@@ -79,7 +81,6 @@ export default function Footer() {
                 { label: 'Download Admit Card', to: '/student-zone/admit-card' },
                 { label: 'Exam Enroll Form', to: '/student-zone/exam-enroll' },
                 { label: 'Online Exam (CBT)', to: '/student-zone/online-exam' },
-                { label: 'Frequently Asked Questions', to: '/faq' },
               ].map((link) => (
                 <li key={link.to}>
                   <Link

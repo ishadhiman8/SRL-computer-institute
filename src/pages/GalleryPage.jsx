@@ -7,7 +7,6 @@ import {
   Clock,
   Expand,
   MapPin,
-  MonitorPlay,
   Play,
   X,
 } from 'lucide-react';
@@ -86,7 +85,7 @@ export default function GalleryPage() {
     <div>
       <PageHeader
         badge="Campus Life"
-        title="  Gallery"
+        title="Campus Gallery"
         subtitle="Explore our smart classrooms, 120+ PC labs, hardware workshops, and convocation moments."
         breadcrumb="Gallery"
       />
@@ -131,7 +130,9 @@ export default function GalleryPage() {
                       src={item.image}
                       alt={item.title}
                       className={`w-full h-full ${
-                        item.contain ? 'object-contain p-4' : 'object-cover group-hover:scale-105'
+                        item.contain
+                          ? 'object-contain p-4'
+                          : 'object-cover object-[50%_20%] group-hover:scale-105'
                       } transition-transform duration-500`}
                       loading="lazy"
                     />

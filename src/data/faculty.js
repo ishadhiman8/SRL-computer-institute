@@ -19,7 +19,7 @@ export const FACULTY_MEMBERS = [
     experience: '10+ Years',
     qualification: 'M.Tech (CSE), Certified Software Architect',
     specialization: ['HTML5 & CSS3', 'JavaScript', 'Web Hosting', 'Database Design'],
-    image: '/images/gallery-lab-coding.jpg',
+    image: '/images/gallery-lab-wide.jpg',
     officeHours: 'Mon – Fri • 02:00 PM – 05:00 PM',
     bio: 'Guides learners through step-by-step web programming, clean coding habits, and supervised PGDCA and ADCA software lab assignments.',
   },

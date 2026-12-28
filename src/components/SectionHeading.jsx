@@ -35,7 +35,7 @@ export default function SectionHeading({
       )}
       <h2
         className={`${titleSize} font-bold tracking-tight leading-tight ${
-          compact ? '2xl:whitespace-nowrap' : 'lg:whitespace-nowrap'
+          compact ? '2xl:whitespace-nowrap' : 'xl:whitespace-nowrap'
         } ${
           light ? 'text-white' : 'text-[#11284d]'
         }`}

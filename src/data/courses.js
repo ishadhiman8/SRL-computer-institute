@@ -30,14 +30,14 @@ export const COURSE_STREAM_PAGES = [
         duration: '12 Months (Two Semesters)',
         eligibility: '12th / Intermediate Pass',
         focus: 'Computer Fundamentals, MS Office, Tally Prime & GST, Graphic Design, Web & Programming Basics',
-        path: '/courses/diploma#adca',
+        path: '/courses/adca',
       },
       {
         code: 'PGDCA',
         duration: '12 Months (Two Semesters)',
         eligibility: 'Graduation (Any Stream)',
         focus: 'Python & Java Programming, DBMS & SQL, Web Development, Software Engineering & IT Tools',
-        path: '/courses/diploma#pgdca',
+        path: '/courses/pgdca',
       },
     ],
     methodologyPoints: [
@@ -89,7 +89,7 @@ export const COURSES = [
   {
     id: 'adca',
     code: 'ADCA-12M',
-    detailPath: '/courses/diploma#adca',
+    detailPath: '/courses/adca',
     title: 'Advance Diploma in Computer Application (ADCA)',
     category: 'Diploma Courses',
     duration: '12 Months',
@@ -111,7 +111,7 @@ export const COURSES = [
   {
     id: 'pgdca',
     code: 'PGDCA-12M',
-    detailPath: '/courses/diploma#pgdca',
+    detailPath: '/courses/pgdca',
     title: 'Post Graduate Diploma in Computer Applications (PGDCA)',
     category: 'Diploma Courses',
     duration: '12 Months',
@@ -133,7 +133,7 @@ export const COURSES = [
   {
     id: 'ccc',
     code: 'NIELIT-CCC',
-    detailPath: '/courses/nielit#ccc',
+    detailPath: '/courses/ccc',
     title: 'Course on Computer Concepts (CCC)',
     category: 'NIELIT Courses',
     duration: '80 Hours (3 Months)',
