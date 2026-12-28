@@ -81,7 +81,7 @@ export default function CourseDetailPage() {
                   {details.overviewHeading}
                 </h2>
 
-                <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed text-justify">
                   {details.overviewParagraphs.map((para, idx) => (
                     <p key={idx}>{para}</p>
                   ))}
@@ -137,14 +137,14 @@ export default function CourseDetailPage() {
                       {mod.name}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
                       {mod.description}
                     </p>
                   </div>
 
                   <ul className="space-y-2 pt-3 border-t border-[#cbe2f5]">
                     {mod.topics.map((topic) => (
-                      <li key={topic} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                      <li key={topic} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 text-justify">
                         <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0 mt-0.5" />
                         <span>{topic}</span>
                       </li>
@@ -168,7 +168,7 @@ export default function CourseDetailPage() {
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#11284d]">
               Practical Training &amp; Student Support
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed text-justify">
               {details.labSummary}
             </p>
           </div>
@@ -183,7 +183,7 @@ export default function CourseDetailPage() {
                   <Award className="w-4 h-4" />
                 </div>
                 <h3 className="font-display font-bold text-base text-[#11284d]">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.detail}</p>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -203,7 +203,7 @@ export default function CourseDetailPage() {
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-[#11284d]">
                   Admission Requirements &amp; Batches
                 </h3>
-                <ul className="space-y-3 text-sm text-slate-700">
+                <ul className="space-y-3 text-sm text-slate-700 text-justify">
                   {details.admissionRequirements.map((req) => (
                     <li key={req} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#149bd7] shrink-0 mt-0.5" />
@@ -233,7 +233,7 @@ export default function CourseDetailPage() {
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
                   Examination Pattern &amp; Job Roles
                 </h3>
-                <ul className="space-y-2.5 text-sm text-slate-200">
+                <ul className="space-y-2.5 text-sm text-slate-200 text-justify">
                   {details.examPattern.map((step) => (
                     <li key={step} className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-4 h-4 text-[#c8a762] shrink-0 mt-0.5" />
@@ -241,7 +241,7 @@ export default function CourseDetailPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-xs sm:text-sm text-sky-100/90 leading-relaxed pt-2 border-t border-white/15">
+                <p className="text-xs sm:text-sm text-sky-100/90 leading-relaxed pt-2 border-t border-white/15 text-justify">
                   {details.careerText}
                 </p>
               </div>

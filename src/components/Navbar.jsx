@@ -52,7 +52,7 @@ const NAV_ITEMS = [
   },
 
   { label: 'Faculty', to: '/faculty', icon: Users },
-  { label: 'Student Zone', to: '/admission', icon: GraduationCap, matchRoutes: STUDENT_ROUTES },
+  { label: 'Admission', to: '/admission', icon: GraduationCap, matchRoutes: STUDENT_ROUTES },
   { label: 'Gallery', shortLabel: 'Gallery', to: '/gallery', icon: Image },
   { label: 'FAQ', to: '/faq', icon: HelpCircle },
   { label: 'Contact Us', to: '/contact', icon: Phone },
@@ -133,9 +133,20 @@ export default function Navbar() {
               <Award className="w-3.5 h-3.5 text-[#149bd7] shrink-0" />
               <span>ISO 9001:2015 • NIELIT &amp; NITI Aayog Aligned</span>
             </span>
-            <span className="hidden md:inline-flex lg:hidden items-center gap-1.5 text-slate-300">
+          </div>
+
+          <div className="flex items-center gap-4 shrink-0">
+            <a
+              href={`mailto:${INSTITUTE_INFO.email}`}
+              className="inline-flex items-center gap-1.5 text-sky-200 hover:text-white transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#c8a762] shrink-0" />
+              <span>{INSTITUTE_INFO.email}</span>
+            </a>
+            <span className="hidden sm:inline text-white/25">|</span>
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-slate-300">
               <Clock className="w-3.5 h-3.5 text-[#149bd7] shrink-0" />
-              {INSTITUTE_INFO.timings}
+              <span>{INSTITUTE_INFO.timings}</span>
             </span>
           </div>
         </div>
@@ -143,7 +154,7 @@ export default function Navbar() {
 
       {/* Main Brand Identity Bar */}
       <div className="bg-white border-b border-[#cbe2f5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[60px] flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-[60px] flex items-center justify-between gap-2 sm:gap-4">
           <Link to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 group">
             <img
               src="/images/srl-emblem.png"
@@ -186,13 +197,13 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Controls */}
-          <div className="flex lg:hidden items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Tablet / Mobile Controls */}
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
             <Link
               to="/admission"
               onClick={() => setOpenKey(null)}
               title="Apply Now for Course Admission"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-lg bg-[#f3f8fd] hover:bg-[#e6f2fb] text-[#11284d] border border-[#cbe2f5] text-xs font-semibold whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl bg-[#f3f8fd] hover:bg-[#e6f2fb] text-[#11284d] border border-[#cbe2f5] text-xs font-semibold whitespace-nowrap"
             >
               <UserPlus className="w-3.5 h-3.5 text-[#0e79b8]" />
               <span>Apply Now</span>
@@ -201,11 +212,10 @@ export default function Navbar() {
               to="/student-login"
               onClick={() => setOpenKey(null)}
               title="Open Student Login Page"
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg bg-brand-gradient hover:opacity-95 text-white text-[11px] sm:text-xs font-semibold shadow-xs whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl bg-brand-gradient hover:opacity-95 text-white text-xs font-semibold shadow-xs whitespace-nowrap"
             >
               <LogIn className="w-3.5 h-3.5" />
-              <span className="sm:hidden">Login</span>
-              <span className="hidden sm:inline">Student Portal</span>
+              <span>Student Portal</span>
             </Link>
             <button
               type="button"
@@ -220,6 +230,26 @@ export default function Navbar() {
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
+        </div>
+
+        {/* Dedicated Mobile Action Row (< 640px) matching Laptop Apply Now + Student Portal */}
+        <div className="sm:hidden border-t border-[#cbe2f5]/80 bg-[#f3f8fd] px-3 py-2 flex items-center gap-2">
+          <Link
+            to="/admission"
+            onClick={() => setOpenKey(null)}
+            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#e6f2fb] text-[#11284d] border border-[#cbe2f5] text-xs font-semibold shadow-xs whitespace-nowrap"
+          >
+            <UserPlus className="w-3.5 h-3.5 text-[#0e79b8]" />
+            <span>Apply Now</span>
+          </Link>
+          <Link
+            to="/student-login"
+            onClick={() => setOpenKey(null)}
+            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand-gradient hover:opacity-95 text-white text-xs font-semibold shadow-xs whitespace-nowrap"
+          >
+            <LogIn className="w-3.5 h-3.5" />
+            <span>Student Portal</span>
+          </Link>
         </div>
       </div>
 

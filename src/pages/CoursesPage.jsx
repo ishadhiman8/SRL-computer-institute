@@ -259,7 +259,7 @@ export default function CoursesPage({ streamSlug = null }) {
                         </Link>
                       </div>
 
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
                         {filteredCourses.length >= 2 ? course.summary : detail.overviewParagraphs[0]}
                       </p>
 
@@ -360,7 +360,7 @@ export default function CoursesPage({ streamSlug = null }) {
                   {richContent.overviewParagraphs.map((para, idx) => (
                     <p
                       key={idx}
-                      className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-white p-5 rounded-2xl border border-[#cbe2f5]"
+                      className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify bg-white p-5 rounded-2xl border border-[#cbe2f5]"
                     >
                       {para}
                     </p>
@@ -393,7 +393,7 @@ export default function CoursesPage({ streamSlug = null }) {
                         <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0" />
                         <h3 className="font-display font-bold text-sm text-[#11284d]">{item.title}</h3>
                       </div>
-                      <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                      <p className="text-xs text-slate-600 leading-relaxed text-justify">{item.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -426,7 +426,7 @@ export default function CoursesPage({ streamSlug = null }) {
                         <p className="text-xs font-semibold text-slate-700">
                           Eligibility: {card.eligibility}
                         </p>
-                        <p className="text-xs text-slate-600 leading-relaxed">{card.focus}</p>
+                        <p className="text-xs text-slate-600 leading-relaxed text-justify">{card.focus}</p>
                       </div>
                       <Link
                         to={card.path}
@@ -450,7 +450,7 @@ export default function CoursesPage({ streamSlug = null }) {
                     <h3 className="font-display font-bold text-xl sm:text-2xl">
                       How to Enroll at SRL Computer Institute
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed text-justify">
                       {richContent.admissionPolicy}
                     </p>
                   </div>

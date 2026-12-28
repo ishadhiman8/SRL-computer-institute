@@ -137,19 +137,19 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-10 pt-5 border-t border-[#b29556]/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-300 font-medium text-center sm:text-left">
           <p>© SRL Computer Institute. All rights reserved.</p>
-          <div className="flex items-center gap-5">
-            <Link to="/faq" className="hover:text-[#c8a762] transition-colors">
-              Academic Policy
-            </Link>
-            <Link to="/student-zone/verify-certificate" className="hover:text-[#c8a762] transition-colors">
-              Certificate Verification
-            </Link>
-            <Link to="/contact" className="hover:text-[#c8a762] transition-colors">
-              Help Desk
-            </Link>
-          </div>
+          <p>
+            Designed by{' '}
+            <a
+              href="https://erptechpro.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#c8a762] hover:text-[#149bd7] hover:underline font-extrabold transition-colors"
+            >
+              ERP TECH PRO
+            </a>
+          </p>
         </div>
       </div>
     </footer>
