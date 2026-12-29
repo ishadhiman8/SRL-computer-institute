@@ -6,6 +6,9 @@ import AboutPage from './pages/AboutPage';
 import DirectorMessagePage from './pages/DirectorMessagePage';
 import ProspectusPage from './pages/ProspectusPage';
 import SampleCertificatePage from './pages/SampleCertificatePage';
+import AccreditationsPage from './pages/AccreditationsPage';
+import FranchiseApplyPage from './pages/FranchiseApplyPage';
+import FranchiseAgreementPage from './pages/FranchiseAgreementPage';
 import CoursesPage from './pages/CoursesPage';
 import NielitCoursesPage from './pages/NielitCoursesPage';
 import CourseDetailPage from './pages/CourseDetailPage';
@@ -32,10 +35,14 @@ export default function App() {
           <Route path="director-message" element={<DirectorMessagePage />} />
           <Route path="prospectus" element={<ProspectusPage />} />
           <Route path="sample-certificate" element={<SampleCertificatePage />} />
+          <Route path="our-centers" element={<AccreditationsPage />} />
+          <Route path="accreditations" element={<AccreditationsPage />} />
+          <Route path="franchise/apply" element={<FranchiseApplyPage />} />
+          <Route path="franchise/agreement" element={<FranchiseAgreementPage />} />
           <Route path="courses" element={<CoursesPage key="all" />} />
           <Route path="courses/diploma" element={<CoursesPage key="diploma" streamSlug="diploma" />} />
           <Route path="courses/nielit" element={<NielitCoursesPage />} />
-          <Route path="courses/certificate" element={<Navigate to="/courses" replace />} />
+          <Route path="courses/certificate" element={<CoursesPage key="certificate" streamSlug="certificate" />} />
           <Route path="courses/software" element={<Navigate to="/courses" replace />} />
           <Route path="courses/university" element={<Navigate to="/courses" replace />} />
           <Route path="courses/:courseId" element={<CourseDetailPage />} />

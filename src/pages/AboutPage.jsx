@@ -6,9 +6,11 @@ import {
   CheckCircle2,
   Compass,
   Eye,
+  GraduationCap,
   Laptop,
   MapPin,
   ShieldCheck,
+  Trophy,
   Users,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
@@ -39,6 +41,33 @@ const WHY_CHOOSE_ITEMS = [
   },
 ];
 
+const ACHIEVEMENT_METRICS = [
+  {
+    icon: Users,
+    value: '12,400+',
+    title: 'Students Trained',
+    desc: 'Successfully trained learners from Karamaha-Dhani, Maharajaganj and nearby areas.',
+  },
+  {
+    icon: GraduationCap,
+    value: '3 Flagship',
+    title: 'Career Courses',
+    desc: 'Industry-focused practical training across ADCA, PGDCA, and NIELIT CCC programs.',
+  },
+  {
+    icon: Laptop,
+    value: '120+',
+    title: 'Lab Workstations',
+    desc: 'Dedicated 1:1 desktop systems for daily software, Tally Prime GST, and CBT practice.',
+  },
+  {
+    icon: Trophy,
+    value: '100%',
+    title: 'Verifiable Certificates',
+    desc: 'Online verifiable diplomas and transparent Student Zone academic records.',
+  },
+];
+
 export default function AboutPage() {
   return (
     <div>
@@ -50,8 +79,8 @@ export default function AboutPage() {
       />
 
       {/* Institute Story, Official Seal & Leadership Overview */}
-      <section className="py-12 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 sm:py-14 bg-white">
+        <div className=" px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-5">
               <Reveal>
@@ -91,7 +120,7 @@ export default function AboutPage() {
                   title="Student-First Computer Education"
                   subtitle="Dedicated 1:1 computer lab hours, structured notes, and patient faculty guidance."
                 />
-                <div className="mt-3 space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <div className="mt-4 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
                   <p>
                     <strong>{INSTITUTE_INFO.name}</strong>, located at{' '}
                     <strong>{INSTITUTE_INFO.address}</strong> and guided by Director{' '}
@@ -103,49 +132,11 @@ export default function AboutPage() {
                     <strong>NIELIT CCC</strong>, we pair projector-led theory with daily Tally Prime
                     GST, MS Office, web programming, and CBT mock exam sessions.
                   </p>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-4 pt-2">
-                  <div className="p-4 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5]">
-                    <div className="w-9 h-9 rounded-lg bg-brand-gradient text-white flex items-center justify-center mb-2.5">
-                      <Compass className="w-4 h-4" />
-                    </div>
-                    <h3 className="font-display font-bold text-[#11284d] text-base">Our Mission</h3>
-                    <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                      Deliver practical, verifiable computer education that makes every learner job-ready.
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5]">
-                    <div className="w-9 h-9 rounded-lg bg-[#11284d] text-[#c8a762] flex items-center justify-center mb-2.5">
-                      <Eye className="w-4 h-4" />
-                    </div>
-                    <h3 className="font-display font-bold text-[#11284d] text-base">Our Vision</h3>
-                    <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                      Be the region’s trusted digital skill center pairing discipline with modern tech.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2.5 pt-2">
-                  <Link
-                    to="/director-message"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#11284d] text-white text-xs font-semibold hover:bg-[#0e79b8] transition-colors"
-                  >
-                    <span>Director Message</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                  <Link
-                    to="/prospectus"
-                    className="px-4 py-2.5 rounded-xl bg-[#f3f8fd] border border-[#cbe2f5] text-[#11284d] text-xs font-semibold hover:bg-[#e6f2fb]"
-                  >
-                    Our Prospectus
-                  </Link>
-                  <Link
-                    to="/courses"
-                    className="px-4 py-2.5 rounded-xl bg-[#f3f8fd] border border-[#cbe2f5] text-[#11284d] text-xs font-semibold hover:bg-[#e6f2fb]"
-                  >
-                    Explore Courses
-                  </Link>
+                  <p>
+                    Every batch follows structured practical sheets on 1:1 desktop systems with
+                    bilingual Hindi and English mentoring, transparent online assessment records, and
+                    dedicated career guidance for government and private sector roles.
+                  </p>
                 </div>
               </Reveal>
             </div>
@@ -153,9 +144,58 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Dedicated Mission & Vision Section */}
+      <section className="py-12 sm:py-14 bg-[#f3f8fd] border-t border-[#cbe2f5]">
+        <div className=" px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+            <div className="h-full p-6 sm:p-8 rounded-2xl bg-white border border-[#cbe2f5] shadow-sm space-y-4">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-brand-gradient text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <Compass className="w-5 h-5" />
+                </div>
+                <h3 className="font-display font-bold text-[#11284d] text-lg sm:text-xl">
+                  Our Mission
+                </h3>
+              </div>
+              <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p>
+                  To deliver practical, ISO 9001:2015 aligned computer education that equips every
+                  learner with real workplace skills and verifiable credentials.
+                </p>
+                <p>
+                  By combining 1:1 workstation practice, printed study material, and continuous CBT
+                  mock assessments, we ensure beginners build lasting technical confidence.
+                </p>
+              </div>
+            </div>
+
+            <div className="h-full p-6 sm:p-8 rounded-2xl bg-white border border-[#cbe2f5] shadow-sm space-y-4">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-[#11284d] text-[#38bdf8] flex items-center justify-center shrink-0 shadow-xs">
+                  <Eye className="w-5 h-5" />
+                </div>
+                <h3 className="font-display font-bold text-[#11284d] text-lg sm:text-xl">
+                  Our Vision
+                </h3>
+              </div>
+              <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p>
+                  To serve as Maharajaganj’s most trusted digital skill center by pairing academic
+                  discipline with modern software, accounting, and coding education.
+                </p>
+                <p>
+                  We strive to bridge rural and urban digital opportunity so students step directly
+                  into government exams, accounting careers, and IT roles with confidence.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Institute Highlights Strip */}
       <section className="bg-[#11284d] text-white border-y border-[#b29556]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className=" px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {INSTITUTE_INFO.stats.map((stat) => (
               <div key={stat.label} className="border-l-2 border-[#c8a762]/70 pl-4">
@@ -172,7 +212,7 @@ export default function AboutPage() {
 
       {/* Why Students Choose SRL */}
       <section className="py-14 bg-white border-b border-[#cbe2f5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className=" px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeading
             align="center"
             badge="Core Strengths"
@@ -200,9 +240,57 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Our Achievements Section */}
+      <section className="py-16 bg-gradient-to-b from-white via-[#f3f8fd]/55 to-white border-b border-[#cbe2f5]">
+        <div className=" px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-4xl mx-auto space-y-3 mb-12">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] text-xs font-semibold tracking-wide">
+              Our Achievements
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#11284d] tracking-tight">
+              Milestones That Reflect{' '}
+              <span className="text-[#0e79b8]">Our Commitment</span>
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Through practical 1:1 computer lab sessions and structured faculty mentoring,{' '}
+              {INSTITUTE_INFO.name} helps learners build confident technical skills and career
+              readiness. Our commitment to quality computer education, online verifiable
+              certifications, and focused coaching across ADCA, PGDCA, and NIELIT CCC empowers
+              students from Karamaha-Dhani, Maharajaganj and nearby regions to succeed in government
+              roles, accounting, and modern IT careers.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            {ACHIEVEMENT_METRICS.map((item) => {
+              const MetricIcon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="h-full rounded-2xl bg-white border border-[#cbe2f5] p-6 text-center shadow-md shadow-[#11284d]/5 hover:shadow-xl hover:border-[#0e79b8] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-brand-gradient text-white flex items-center justify-center shadow-sm mb-5">
+                    <MetricIcon className="w-5 h-5" />
+                  </div>
+                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e79b8] tracking-tight">
+                    {item.value}
+                  </div>
+                  <h3 className="mt-1.5 font-display font-bold text-base sm:text-lg text-[#11284d]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Accreditations & Campus Infrastructure */}
       <section className="py-14 bg-[#f3f8fd]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className=" px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeading
             align="center"
             badge="Standards & Infrastructure"
@@ -262,8 +350,8 @@ export default function AboutPage() {
       </section>
 
       {/* Growth Milestones & Campus Visit Bar */}
-      <section className="py-14 bg-[#11284d] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="py-10 bg-[#11284d] text-white">
+        <div className="px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeading
             align="center"
             light

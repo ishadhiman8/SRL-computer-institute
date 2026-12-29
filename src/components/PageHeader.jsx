@@ -8,7 +8,7 @@ export default function PageHeader({ badge, title, subtitle, breadcrumb }) {
       <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#149bd7]/15 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#b29556]/10 blur-3xl pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 text-center">
+      <div className="relative px-4 sm:px-6 lg:px-8 py-8 sm:py-10 text-center">
         <nav
           aria-label="Breadcrumb"
           className="flex items-center justify-center gap-2 text-xs sm:text-sm text-slate-500 mb-4"

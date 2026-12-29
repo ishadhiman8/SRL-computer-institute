@@ -109,6 +109,43 @@
   animation-play-state: paused;
 }
 
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 48s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+.testimonial-slider-track {
+  --visible-cards: 1;
+  --slide-gap: 1.5rem;
+  display: flex;
+  gap: var(--slide-gap);
+  transform: translateX(
+    calc(-1 * var(--slide-step, 0) * ((100% + var(--slide-gap)) / var(--visible-cards)))
+  );
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .testimonial-slider-track {
+    --visible-cards: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .testimonial-slider-track {
+    --visible-cards: 3;
+  }
+}
+
+.testimonial-slide-card {
+  flex: 0 0 calc((100% - (var(--visible-cards) - 1) * var(--slide-gap)) / var(--visible-cards));
+}
+
 .bg-grid-soft {
   background-image:
     linear-gradient(to right, rgba(17, 40, 77, 0.045) 1px, transparent 1px),

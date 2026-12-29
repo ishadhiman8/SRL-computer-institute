@@ -13,79 +13,116 @@ export default function DirectorMessagePage() {
         breadcrumb="Director Message"
       />
 
-      <section className="py-10 bg-white">
-        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#f3f8fd] rounded-3xl p-6 sm:p-10 border border-[#cbe2f5] shadow-sm grid lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-4 flex flex-col items-center text-center space-y-3">
-              <img
-                src="/images/faculty-director.jpg"
-                alt="Mr. Parmod Yadav — Director"
-                className="w-56 h-64 rounded-2xl object-cover object-top border-4 border-white shadow-md"
-              />
-              <div>
+      <section className="py-10 sm:py-12 bg-white">
+        <div className=" px-4 sm:px-6 lg:px-8">
+          <div className="bg-[#f3f8fd] rounded-3xl p-6 sm:p-10 border border-[#cbe2f5] shadow-sm grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div className="lg:col-span-5 flex flex-col items-center text-center justify-between space-y-4">
+              <div className="w-full flex-1 min-h-[320px] sm:min-h-[420px] rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white">
+                <img
+                  src="/images/faculty-director.jpg"
+                  alt="Mr. Parmod Yadav — Director, SRL Computer Institute"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="w-full rounded-2xl bg-white border border-[#cbe2f5] px-5 py-3.5 shadow-xs shrink-0">
                 <h2 className="font-display font-bold text-xl text-[#11284d]">Mr. Parmod Yadav</h2>
-                <p className="text-xs sm:text-sm font-semibold text-[#0e79b8]">
+                <p className="text-xs sm:text-sm font-semibold text-[#0e79b8] mt-0.5">
                   Director • SRL Computer Institute
                 </p>
               </div>
             </div>
 
-            <div className="lg:col-span-8 space-y-4">
-              <span className="inline-block px-3 py-1 rounded-full bg-white text-[#0e79b8] border border-[#cbe2f5] text-xs font-bold uppercase">
-                Words of Welcome
-              </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#11284d]">
-                “Technology rewards daily hands-on practice.”
-              </h3>
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                Welcome to SRL Computer Institute, Karamaha-Dhani, Maharajaganj. Our goal is to ensure
-                every student—from school learners to graduates—gains practical mastery over office
-                automation, GST accounting, NIELIT certifications, and modern programming.
-              </p>
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                Instead of rote theory, every learner works on an individual workstation with bilingual
-                explanations, weekly CBT mock exams, and verified digital credentials.
-              </p>
-
-              <div className="grid sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm text-[#11284d]">
-                <div className="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#cbe2f5]">
-                  <CheckCircle2 className="w-4 h-4 text-[#149bd7] shrink-0" />
-                  <span>1:1 Practical Lab Allocation</span>
-                </div>
-                <div className="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#cbe2f5]">
-                  <CheckCircle2 className="w-4 h-4 text-[#149bd7] shrink-0" />
-                  <span>QR-Verified Diplomas &amp; Marksheets</span>
-                </div>
-                <div className="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#cbe2f5]">
-                  <Phone className="w-4 h-4 text-[#0e79b8] shrink-0" />
-                  <span>{INSTITUTE_INFO.phone}</span>
-                </div>
-                <div className="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#cbe2f5]">
-                  <MapPin className="w-4 h-4 text-[#b29556] shrink-0" />
-                  <span>Karamaha-Dhani, Maharajaganj</span>
+            <div className="lg:col-span-7 space-y-4 flex flex-col justify-between">
+              <div className="space-y-4">
+                <span className="inline-block px-3 py-1 rounded-full bg-white text-[#0e79b8] border border-[#cbe2f5] text-xs font-bold uppercase tracking-wide">
+                  Words of Welcome
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#11284d] tracking-tight">
+                  Building Skills For A Digital Future
+                </h3>
+                <p className="text-sm sm:text-base font-bold text-[#0e79b8]">
+                  Dear Students,
+                </p>
+                <div className="space-y-3.5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                  <p>
+                    It gives me immense pleasure to welcome you to{' '}
+                    <strong>{INSTITUTE_INFO.name}</strong>, Karamaha-Dhani, Maharajaganj. In
+                    today’s rapidly evolving digital world, strong computer literacy is no longer
+                    optional—it is a core necessity for academic success and employment. Our
+                    institute was established with a clear mission to provide quality, practical,
+                    and career-oriented computer education across our region.
+                  </p>
+                  <p>
+                    At {INSTITUTE_INFO.name}, we believe that real learning goes far beyond
+                    textbooks and memorized theory. True competence comes from hands-on lab practice,
+                    problem-solving, and applying software tools to real workplace tasks. Therefore,
+                    our flagship courses—<strong>ADCA</strong>, <strong>PGDCA</strong>, and{' '}
+                    <strong>NIELIT CCC</strong>—pair smart classroom teaching with daily 1:1
+                    workstation drills in MS Office, Tally Prime GST, LibreOffice, and coding.
+                  </p>
+                  <p>
+                    Our goal is not only to teach computer applications, but also to nurture
+                    accuracy, workplace confidence, and professional discipline in every learner.
+                    Whether you are a beginner taking your first step into computing or a graduate
+                    preparing for technical assessments and office careers, our bilingual faculty
+                    is committed to guiding you step by step.
+                  </p>
+                  <p>
+                    Our dedicated instructors maintain an encouraging, structured learning
+                    environment where students feel comfortable asking questions, practicing on
+                    weekly CBT mock tests, and tracking their growth transparently through our
+                    online Student Zone—covering registration verification, digital admit cards,
+                    and QR-verifiable certificates.
+                  </p>
+                  <p>
+                    As Director, I assure you that our commitment to honest mentorship, ISO
+                    9001:2015 aligned academic quality, and student career readiness remains
+                    unwavering. I warmly invite you to join us and build a confident digital future.
+                  </p>
                 </div>
               </div>
 
-              <div className="pt-3 flex flex-wrap gap-3">
-                <Link
-                  to="/admission"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#11284d] text-white text-xs sm:text-sm font-semibold hover:bg-[#0e79b8]"
-                >
-                  <span>Apply Online</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/faculty"
-                  className="px-5 py-2.5 rounded-xl bg-white border border-[#cbe2f5] text-[#11284d] text-xs sm:text-sm font-semibold hover:bg-[#e6f2fb]"
-                >
-                  Meet Full Faculty
-                </Link>
-                <Link
-                  to="/prospectus"
-                  className="px-5 py-2.5 rounded-xl bg-white border border-[#cbe2f5] text-[#11284d] text-xs sm:text-sm font-semibold hover:bg-[#e6f2fb]"
-                >
-                  Read Prospectus
-                </Link>
+              <div className="space-y-4 pt-2">
+                <div className="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-[#11284d]">
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#cbe2f5]">
+                    <CheckCircle2 className="w-4 h-4 text-[#149bd7] shrink-0" />
+                    <span>1:1 Practical Lab Allocation</span>
+                  </div>
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#cbe2f5]">
+                    <CheckCircle2 className="w-4 h-4 text-[#149bd7] shrink-0" />
+                    <span>QR-Verified Diplomas &amp; Marksheets</span>
+                  </div>
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#cbe2f5]">
+                    <Phone className="w-4 h-4 text-[#0e79b8] shrink-0" />
+                    <span>{INSTITUTE_INFO.phone}</span>
+                  </div>
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-white border border-[#cbe2f5]">
+                    <MapPin className="w-4 h-4 text-[#0e79b8] shrink-0" />
+                    <span>Karamaha-Dhani, Maharajaganj</span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    to="/admission"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#11284d] text-white text-xs sm:text-sm font-semibold hover:bg-[#0e79b8] transition-colors"
+                  >
+                    <span>Apply Online</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/faculty"
+                    className="px-5 py-2.5 rounded-xl bg-white border border-[#cbe2f5] text-[#11284d] text-xs sm:text-sm font-semibold hover:bg-[#e6f2fb] transition-colors"
+                  >
+                    Meet Full Faculty
+                  </Link>
+                  <Link
+                    to="/prospectus"
+                    className="px-5 py-2.5 rounded-xl bg-white border border-[#cbe2f5] text-[#11284d] text-xs sm:text-sm font-semibold hover:bg-[#e6f2fb] transition-colors"
+                  >
+                    Read Prospectus
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -94,7 +131,7 @@ export default function DirectorMessagePage() {
 
       {/* Academic Philosophy & Leadership Commitments */}
       <section className="py-12 bg-[#f3f8fd] border-t border-[#cbe2f5]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className=" px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e6f2fb] border border-[#cbe2f5] text-[#0e79b8] text-[11px] font-bold uppercase tracking-widest">
               Academic Commitment

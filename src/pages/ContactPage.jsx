@@ -9,6 +9,7 @@ import {
   Send,
 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import Reveal from '../components/Reveal';
 import { INSTITUTE_INFO } from '../data/institute';
 
 const INITIAL_CONTACT = {
@@ -46,180 +47,242 @@ export default function ContactPage() {
         breadcrumb="Contact Us"
       />
 
-      <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="p-6 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5] space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-white text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center">
-                <Phone className="w-5 h-5" />
+      <section className="relative py-12 sm:py-16 overflow-hidden bg-gradient-to-br from-[#11284d]/18 via-[#f3f8fd] to-[#0e79b8]/18">
+        {/* Dark Navy/Cerulean Corner Accents with Light Center */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 -left-28 w-80 h-80 rounded-full bg-[#11284d]/22 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#0e79b8]/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 -left-24 w-80 h-80 rounded-full bg-[#0e79b8]/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-28 -right-28 w-96 h-96 rounded-full bg-[#11284d]/22 blur-3xl"
+        />
+
+        <div className="relative z-10  px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            <Reveal delay={0} className="h-full">
+              <div className="group relative overflow-hidden h-full p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-2">
+                <div className="w-10 h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-bold text-[#11284d] text-base">Call Us</h2>
+                <div className="space-y-1 text-sm font-semibold text-[#0e79b8]">
+                  {INSTITUTE_INFO.phones.map((num) => (
+                    <a
+                      key={num}
+                      href={`tel:${num.replace(/\s+/g, '')}`}
+                      className="block hover:text-[#11284d] transition-colors"
+                    >
+                      {num}
+                    </a>
+                  ))}
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#11284d] via-[#0e79b8] to-[#149bd7] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                />
               </div>
-              <h2 className="font-display font-bold text-[#11284d] text-base">Call Us</h2>
-              <div className="space-y-1 text-sm font-semibold text-[#0e79b8]">
-                {INSTITUTE_INFO.phones.map((num) => (
-                  <a
-                    key={num}
-                    href={`tel:${num.replace(/\s+/g, '')}`}
-                    className="block hover:text-[#11284d] transition-colors"
-                  >
-                    {num}
+            </Reveal>
+
+            <Reveal delay={90} className="h-full">
+              <div className="group relative overflow-hidden h-full p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-2">
+                <div className="w-10 h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-bold text-[#11284d] text-base">Email Us</h2>
+                <div className="space-y-1 text-sm font-semibold text-[#0e79b8] break-all">
+                  <a href={`mailto:${INSTITUTE_INFO.email}`} className="block hover:text-[#11284d] transition-colors">
+                    {INSTITUTE_INFO.email}
                   </a>
-                ))}
+                  <a href={`mailto:${INSTITUTE_INFO.supportEmail}`} className="block hover:text-[#11284d] transition-colors">
+                    {INSTITUTE_INFO.supportEmail}
+                  </a>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#11284d] via-[#0e79b8] to-[#149bd7] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                />
               </div>
-            </div>
+            </Reveal>
 
-            <div className="p-6 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5] space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-white text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center">
-                <Mail className="w-5 h-5" />
+            <Reveal delay={180} className="h-full">
+              <div className="group relative overflow-hidden h-full p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-2">
+                <div className="w-10 h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-bold text-[#11284d] text-base">Visiting &amp; Lab Hours</h2>
+                <p className="text-sm font-semibold text-[#0e79b8]">{INSTITUTE_INFO.timings}</p>
+                <p className="text-xs text-slate-600">Sunday: Special CBT Exams Only</p>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#11284d] via-[#0e79b8] to-[#149bd7] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                />
               </div>
-              <h2 className="font-display font-bold text-[#11284d] text-base">Email Us</h2>
-              <div className="space-y-1 text-sm font-semibold text-[#0e79b8] break-all">
-                <a href={`mailto:${INSTITUTE_INFO.email}`} className="block hover:text-[#11284d]">
-                  {INSTITUTE_INFO.email}
-                </a>
-                <a href={`mailto:${INSTITUTE_INFO.supportEmail}`} className="block hover:text-[#11284d]">
-                  {INSTITUTE_INFO.supportEmail}
-                </a>
-              </div>
-            </div>
+            </Reveal>
 
-            <div className="p-6 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5] space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-white text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center">
-                <Clock className="w-5 h-5" />
+            <Reveal delay={270} className="h-full">
+              <div className="group relative overflow-hidden h-full p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-2">
+                <div className="w-10 h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <h2 className="font-display font-bold text-[#11284d] text-base">Office Address</h2>
+                <p className="text-sm font-semibold text-[#0e79b8]">KARAMAHA-DHANI, MAHARAJAGANJ</p>
+                <p className="text-xs text-slate-600">Uttar Pradesh - 273161</p>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#11284d] via-[#0e79b8] to-[#149bd7] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                />
               </div>
-              <h2 className="font-display font-bold text-[#11284d] text-base">Visiting &amp; Lab Hours</h2>
-              <p className="text-sm font-semibold text-[#0e79b8]">{INSTITUTE_INFO.timings}</p>
-              <p className="text-xs text-slate-600">Sunday: Special CBT Exams Only</p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5] space-y-2">
-              <div className="w-10 h-10 rounded-xl bg-white text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center">
-                <MapPin className="w-5 h-5" />
-              </div>
-              <h2 className="font-display font-bold text-[#11284d] text-base">Office Address</h2>
-              <p className="text-sm font-semibold text-[#0e79b8]">KARAMAHA-DHANI, MAHARAJAGANJ</p>
-              <p className="text-xs text-slate-600">Uttar Pradesh - 273161</p>
-            </div>
+            </Reveal>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-7 h-full bg-white rounded-3xl border border-[#cbe2f5] shadow-sm p-6 sm:p-8 flex flex-col">
-              {sent ? (
-                <div className="py-10 text-center space-y-4 animate-fade-up">
-                  <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-8 h-8" />
-                  </div>
-                  <h3 className="font-display text-2xl font-bold text-[#11284d]">
-                    Thank You, {form.name}!
-                  </h3>
-                  <p className="text-sm text-slate-600 max-w-md mx-auto">
-                    Your enquiry regarding <strong>{form.subject}</strong> has been received. Our
-                    academic counselor will reach out to <strong>{form.phone}</strong> shortly.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setForm(INITIAL_CONTACT);
-                      setSent(false);
-                    }}
-                    className="px-5 py-2.5 rounded-xl bg-[#11284d] text-white text-xs font-bold hover:bg-[#0e79b8] cursor-pointer"
-                  >
-                    Send Another Enquiry
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="flex-1 flex flex-col justify-between space-y-5">
-                  <div>
-                    <h2 className="font-display text-2xl font-bold text-[#11284d]">
-                      Send an Online Enquiry
-                    </h2>
-                    <p className="text-sm text-slate-600 mt-1">
-                      Have questions about courses, syllabus, or batch availability? Write to us.
+            <div className="lg:col-span-7 h-full relative overflow-hidden bg-gradient-to-br from-[#dceaf7] via-white to-[#dceaf7] rounded-3xl border border-[#cbe2f5] shadow-sm p-6 sm:p-8 flex flex-col">
+              {/* Subtle Corner Depth inside Enquiry Card */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -left-20 w-52 h-52 rounded-full bg-[#11284d]/12 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-20 -right-20 w-52 h-52 rounded-full bg-[#0e79b8]/12 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-20 -left-20 w-52 h-52 rounded-full bg-[#0e79b8]/12 blur-2xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-20 -right-20 w-52 h-52 rounded-full bg-[#11284d]/12 blur-2xl"
+              />
+
+              <div className="relative z-10 flex-1 flex flex-col">
+                {sent ? (
+                  <div className="py-10 text-center space-y-4 animate-fade-up">
+                    <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
+                      <CheckCircle2 className="w-8 h-8" />
+                    </div>
+                    <h3 className="font-display text-2xl font-bold text-[#11284d]">
+                      Thank You, {form.name}!
+                    </h3>
+                    <p className="text-sm text-slate-600 max-w-md mx-auto">
+                      Your enquiry regarding <strong>{form.subject}</strong> has been received. Our
+                      academic counselor will reach out to <strong>{form.phone}</strong> shortly.
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setForm(INITIAL_CONTACT);
+                        setSent(false);
+                      }}
+                      className="px-5 py-2.5 rounded-xl bg-[#11284d] text-white text-xs font-bold hover:bg-[#0e79b8] cursor-pointer"
+                    >
+                      Send Another Enquiry
+                    </button>
                   </div>
+                ) : (
+                  <form onSubmit={handleSubmit} noValidate className="flex-1 flex flex-col justify-between space-y-5">
+                    <div>
+                      <h2 className="font-display text-2xl font-bold text-[#11284d]">
+                        Send an Online Enquiry
+                      </h2>
+                      <p className="text-sm text-slate-600 mt-1">
+                        Have questions about courses, syllabus, or batch availability? Write to us.
+                      </p>
+                    </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-[#11284d] mb-1.5">
+                          Your Name *
+                        </label>
+                        <input
+                          type="text"
+                          value={form.name}
+                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          placeholder="Full name"
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#cbe2f5] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#149bd7]/25 focus:border-[#0e79b8]"
+                        />
+                        {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-[#11284d] mb-1.5">
+                          Mobile Number *
+                        </label>
+                        <input
+                          type="tel"
+                          value={form.phone}
+                          onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                          placeholder="10-digit mobile"
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#cbe2f5] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#149bd7]/25 focus:border-[#0e79b8]"
+                        />
+                        {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-[#11284d] mb-1.5">
+                          Email (Optional)
+                        </label>
+                        <input
+                          type="email"
+                          value={form.email}
+                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          placeholder="you@example.com"
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#cbe2f5] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#149bd7]/25 focus:border-[#0e79b8]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-[#11284d] mb-1.5">
+                          Enquiry Subject
+                        </label>
+                        <select
+                          value={form.subject}
+                          onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                          className="w-full px-4 py-2.5 rounded-xl border border-[#cbe2f5] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#149bd7]/25 focus:border-[#0e79b8]"
+                        >
+                          <option>New Course Enquiry</option>
+                          <option>Book a Free Demo Lab Class</option>
+                          <option>Admission &amp; Batch Query</option>
+                          <option>Certificate Verification Help</option>
+                          <option>Placement & Employer Tie-Up</option>
+                        </select>
+                      </div>
+                    </div>
+
                     <div>
                       <label className="block text-xs font-semibold text-[#11284d] mb-1.5">
-                        Your Name *
+                        Message *
                       </label>
-                      <input
-                        type="text"
-                        value={form.name}
-                        onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        placeholder="Full name"
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#cbe2f5] text-sm focus:outline-none focus:ring-2 focus:ring-[#149bd7]/25 focus:border-[#0e79b8]"
+                      <textarea
+                        rows={4}
+                        value={form.message}
+                        onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        placeholder="Tell us which course or batch timing you are interested in..."
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#cbe2f5] bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#149bd7]/25 focus:border-[#0e79b8]"
                       />
-                      {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name}</p>}
+                      {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
                     </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#11284d] mb-1.5">
-                        Mobile Number *
-                      </label>
-                      <input
-                        type="tel"
-                        value={form.phone}
-                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        placeholder="10-digit mobile"
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#cbe2f5] text-sm focus:outline-none focus:ring-2 focus:ring-[#149bd7]/25 focus:border-[#0e79b8]"
-                      />
-                      {errors.phone && <p className="mt-1 text-xs text-red-600">{errors.phone}</p>}
-                    </div>
-                  </div>
 
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-[#11284d] mb-1.5">
-                        Email (Optional)
-                      </label>
-                      <input
-                        type="email"
-                        value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="you@example.com"
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#cbe2f5] text-sm focus:outline-none focus:ring-2 focus:ring-[#149bd7]/25 focus:border-[#0e79b8]"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-[#11284d] mb-1.5">
-                        Enquiry Subject
-                      </label>
-                      <select
-                        value={form.subject}
-                        onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#cbe2f5] text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#149bd7]/25 focus:border-[#0e79b8]"
-                      >
-                        <option>New Course Enquiry</option>
-                        <option>Book a Free Demo Lab Class</option>
-                        <option>Admission &amp; Batch Query</option>
-                        <option>Certificate Verification Help</option>
-                        <option>Placement & Employer Tie-Up</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-[#11284d] mb-1.5">
-                      Message *
-                    </label>
-                    <textarea
-                      rows={4}
-                      value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Tell us which course or batch timing you are interested in..."
-                      className="w-full px-4 py-2.5 rounded-xl border border-[#cbe2f5] text-sm focus:outline-none focus:ring-2 focus:ring-[#149bd7]/25 focus:border-[#0e79b8]"
-                    />
-                    {errors.message && <p className="mt-1 text-xs text-red-600">{errors.message}</p>}
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#11284d] hover:bg-[#0e79b8] text-white text-sm font-bold shadow-sm transition-colors cursor-pointer"
-                  >
-                    <Send className="w-4 h-4 text-[#c8a762]" />
-                    <span>Send Message</span>
-                  </button>
-                </form>
-              )}
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-brand-gradient hover:opacity-95 text-white text-sm font-bold shadow-sm transition-all cursor-pointer"
+                    >
+                      <Send className="w-4 h-4 text-white" />
+                      <span>Send Message</span>
+                    </button>
+                  </form>
+                )}
+              </div>
             </div>
 
             <div className="lg:col-span-5 h-full rounded-3xl bg-[#11284d] text-white overflow-hidden shadow-lg flex flex-col">

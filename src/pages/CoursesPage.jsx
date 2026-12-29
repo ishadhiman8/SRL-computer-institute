@@ -15,7 +15,7 @@ import PageHeader from '../components/PageHeader';
 import CourseCard from '../components/CourseCard';
 import CourseModal from '../components/CourseModal';
 
-const COURSES_PER_PAGE = 6;
+const COURSES_PER_PAGE = 12;
 
 export default function CoursesPage({ streamSlug = null }) {
   const [searchParams] = useSearchParams();
@@ -82,19 +82,20 @@ export default function CoursesPage({ streamSlug = null }) {
   return (
     <div>
       <PageHeader
-        badge={activeStream ? activeStream.badge : 'Course We Provide'}
-        title={activeStream ? activeStream.title : 'ADCA, PGDCA & CCC Courses'}
+        badge={activeStream ? activeStream.badge : 'Courses We Provide'}
+        title={activeStream ? activeStream.title : 'ADCA, PGDCA, CCC & Skill Courses'}
         subtitle={
           activeStream
             ? activeStream.subtitle
-            : 'Focused 1-year diploma and NIELIT CCC programs with 100% practical training.'
+            : 'Career diplomas, NIELIT CCC, Tally GST, Office Automation, Hardware & Bilingual Typing programs.'
         }
         breadcrumb={activeStream ? activeStream.breadcrumb : 'Courses'}
       />
 
       <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className=" px-4 sm:px-6 lg:px-8">
           {/* Category Switcher Bar */}
+
 
           {/* Stream Banner Showcase + Quick Section Jump Bar */}
           {activeStream && (
@@ -184,27 +185,7 @@ export default function CoursesPage({ streamSlug = null }) {
             </div>
           )}
 
-          {/* Pagination on All Programs */}
-          {!activeStream && totalPages > 1 && (
-            <div className="mt-10 flex items-center justify-center gap-2">
-              {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => (
-                <button
-                  key={pageNum}
-                  type="button"
-                  onClick={() => {
-                    setPage(pageNum);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${safePage === pageNum
-                      ? 'bg-[#11284d] text-white shadow-xs'
-                      : 'bg-[#f3f8fd] text-[#11284d] border border-[#cbe2f5] hover:bg-[#e6f2fb]'
-                    }`}
-                >
-                  Page {pageNum}
-                </button>
-              ))}
-            </div>
-          )}
+
 
           {/* All Courses Full Curriculum Breakdown on Category Pages */}
           {activeStream && (
@@ -263,15 +244,13 @@ export default function CoursesPage({ streamSlug = null }) {
                         {filteredCourses.length >= 2 ? course.summary : detail.overviewParagraphs[0]}
                       </p>
 
-                      {(course.id === 'adca' || course.id === 'pgdca' || course.id === 'dca') && (
-                        <div className="aspect-[16/9] max-w-2xl rounded-2xl overflow-hidden border border-[#cbe2f5] bg-white">
-                          <img
-                            src={course.image}
-                            alt={`${course.title} practical lab program at SRL Computer Institute`}
-                            className="w-full h-full object-contain"
-                          />
-                        </div>
-                      )}
+                      <div className="aspect-[16/9] max-w-2xl rounded-2xl overflow-hidden border border-[#cbe2f5] bg-white">
+                        <img
+                          src={course.image}
+                          alt={`${course.title} practical lab program at SRL Computer Institute`}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
 
                       <div className="grid md:grid-cols-2 gap-4">
                         {detail.modules.map((mod) => (
@@ -341,209 +320,9 @@ export default function CoursesPage({ streamSlug = null }) {
             </div>
           )}
 
-          {/* All Programs Stream Overview Section */}
-          {!activeStream && richContent && (
-            <div className="mt-12 space-y-10">
-              <div className="rounded-3xl bg-[#f3f8fd] border border-[#cbe2f5] p-6 sm:p-8 space-y-5">
-                <div className="space-y-1.5">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#cbe2f5] text-[#0e79b8] text-[11px] font-bold uppercase tracking-wider">
-                    Course Standards &amp; Approach
-                  </span>
-                  <h2 className="font-display font-bold text-xl sm:text-2xl text-[#11284d]">
-                    {richContent.overviewTitle}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600">
-                    {richContent.overviewSubtitle}
-                  </p>
-                </div>
-                <div className="grid md:grid-cols-2 gap-4">
-                  {richContent.overviewParagraphs.map((para, idx) => (
-                    <p
-                      key={idx}
-                      className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify bg-white p-5 rounded-2xl border border-[#cbe2f5]"
-                    >
-                      {para}
-                    </p>
-                  ))}
-                </div>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
-                  {[
-                    {
-                      title: '1:1 Lab Systems',
-                      desc: 'Every student works on a dedicated desktop PC throughout daily practical sessions.',
-                    },
-                    {
-                      title: 'Bilingual Study Notes',
-                      desc: 'Printed study sheets and easy explanations in both Hindi and English.',
-                    },
-                    {
-                      title: 'Weekly CBT Practice',
-                      desc: 'Timed online mock tests and practical assignments build real exam confidence.',
-                    },
-                    {
-                      title: 'Verified Certification',
-                      desc: 'Online Registration and Certificate verification available 24x7 via Student Zone.',
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.title}
-                      className="bg-white rounded-2xl p-4 border border-[#cbe2f5] space-y-1.5"
-                    >
-                      <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0" />
-                        <h3 className="font-display font-bold text-sm text-[#11284d]">{item.title}</h3>
-                      </div>
-                      <p className="text-xs text-slate-600 leading-relaxed text-justify">{item.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div className="space-y-1">
-                  <h2 className="font-display font-bold text-xl sm:text-2xl text-[#11284d]">
-                    {richContent.comparisonTitle}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-600">
-                    {richContent.comparisonSubtitle}
-                  </p>
-                </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {richContent.comparisonCards.map((card) => (
-                    <div
-                      key={card.code}
-                      className="bg-[#f3f8fd] rounded-2xl p-5 border border-[#cbe2f5] flex flex-col justify-between space-y-4"
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-display font-bold text-base text-[#11284d]">
-                            {card.code}
-                          </span>
-                          <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#cbe2f5] text-[#0e79b8]">
-                            {card.duration}
-                          </span>
-                        </div>
-                        <p className="text-xs font-semibold text-slate-700">
-                          Eligibility: {card.eligibility}
-                        </p>
-                        <p className="text-xs text-slate-600 leading-relaxed text-justify">{card.focus}</p>
-                      </div>
-                      <Link
-                        to={card.path}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0e79b8] hover:text-[#11284d]"
-                      >
-                        <span>View Full Course Details</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Admission Process & Batch Shifts */}
-              <div className="grid lg:grid-cols-12 gap-6 items-stretch">
-                <div className="lg:col-span-7 h-full rounded-3xl bg-[#11284d] text-white p-6 sm:p-8 flex flex-col justify-between space-y-5">
-                  <div className="space-y-3">
-                    <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-[#c8a762]/40 text-[#c8a762] text-[11px] font-bold uppercase tracking-wider">
-                      3-Step Admission Flow
-                    </span>
-                    <h3 className="font-display font-bold text-xl sm:text-2xl">
-                      How to Enroll at SRL Computer Institute
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed text-justify">
-                      {richContent.admissionPolicy}
-                    </p>
-                  </div>
-                  <div className="grid sm:grid-cols-3 gap-3 pt-1">
-                    {[
-                      { step: '01', title: 'Apply Online', desc: 'Select ADCA, PGDCA, or CCC in Apply Now.' },
-                      { step: '02', title: 'Choose Batch', desc: 'Pick Morning, Forenoon, or Afternoon shift.' },
-                      { step: '03', title: 'Start 1:1 Lab', desc: 'Receive your SRL Reg ID & workstation.' },
-                    ].map((s) => (
-                      <div key={s.step} className="p-3.5 rounded-2xl bg-white/5 border border-white/15 space-y-1">
-                        <span className="font-mono text-xs font-bold text-[#c8a762]">Step {s.step}</span>
-                        <div className="font-display font-bold text-sm text-white">{s.title}</div>
-                        <p className="text-[11px] text-slate-300 leading-snug">{s.desc}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-5 h-full rounded-3xl bg-[#f3f8fd] border border-[#cbe2f5] p-6 sm:p-8 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <span className="inline-block px-3 py-1 rounded-full bg-white border border-[#cbe2f5] text-[#0e79b8] text-[11px] font-bold uppercase tracking-wider">
-                      Documents &amp; Timings
-                    </span>
-                    <h3 className="font-display font-bold text-xl text-[#11284d]">
-                      Admission Checklist
-                    </h3>
-                    <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700">
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0 mt-0.5" />
-                        <span>Copy of 10th, 12th, or Graduation marksheet</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0 mt-0.5" />
-                        <span>Aadhaar Card / valid photo identity proof</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0 mt-0.5" />
-                        <span>Two recent passport-size photographs</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[#0e79b8] shrink-0 mt-0.5" />
-                        <span>Campus Hours: Mon – Sat (7:30 AM – 7:00 PM)</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className="pt-2 border-t border-[#cbe2f5] flex flex-wrap gap-2">
-                    <Link
-                      to="/student-zone/verify-registration"
-                      className="px-3.5 py-2 rounded-xl bg-white border border-[#cbe2f5] text-xs font-semibold text-[#11284d] hover:bg-[#e6f2fb]"
-                    >
-                      Verify Registration
-                    </Link>
-                    <Link
-                      to="/student-zone/verify-certificate"
-                      className="px-3.5 py-2 rounded-xl bg-white border border-[#cbe2f5] text-xs font-semibold text-[#11284d] hover:bg-[#e6f2fb]"
-                    >
-                      Verify Certificate
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
 
           {/* Counseling & Admission CTA */}
-          <div className="mt-14 rounded-3xl bg-gradient-to-r from-[#f3f8fd] to-[#e6f2fb] border border-[#cbe2f5]/80 p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="max-w-xl">
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-[#11284d]">
-                {activeStream ? activeStream.guidanceTitle : 'Unsure Which Program Fits Your Goal?'}
-              </h3>
-              <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                {activeStream
-                  ? activeStream.guidanceText
-                  : 'Our faculty counselors help you choose the right ADCA, PGDCA, or NIELIT CCC batch based on your qualification and career goals.'}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <Link
-                to="/admission"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#11284d] hover:bg-[#0e79b8] text-white text-sm font-semibold transition-colors"
-              >
-                <span>Start Admission</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#cbe2f5] text-[#11284d] hover:bg-[#f3f8fd] text-sm font-semibold transition-colors"
-              >
-                <span>Free Counseling</span>
-              </Link>
-            </div>
-          </div>
+
         </div>
       </section>
 

@@ -2,30 +2,74 @@ export const TESTIMONIALS = [
   {
     id: 1,
     name: 'Aarav Mishra',
-    course: 'ADCA Graduate • Accounts & MIS Executive',
+    badge: 'ADCA',
+    course: 'ADCA Graduate',
     quote:
-      'Every student gets a dedicated computer during lab hours. Learning Tally Prime GST alongside Excel automation helped me clear my interview right after completing ADCA.',
+      'Dedicated 1:1 lab computers and practical Tally Prime GST with Excel helped me clear my accounts interview smoothly.',
   },
   {
     id: 2,
     name: 'Shruti Patel',
-    course: 'Full Stack Web Development • Frontend Developer',
+    badge: 'PGDCA',
+    course: 'PGDCA Graduate',
     quote:
-      'Before joining SRL, I had never written a single line of React code. Our mentors reviewed our code line by line, and my capstone portfolio helped me land my first internship.',
+      'Patient lab mentoring in Python, Java, and web tools built my coding confidence right from the fundamentals.',
   },
   {
     id: 3,
     name: 'Rahul Kumar Yadav',
-    course: 'NIELIT CCC & O-Level • State Exam Qualifier',
+    badge: 'NIELIT CCC',
+    course: 'NIELIT CCC Qualifier',
     quote:
-      'The weekly CBT mock tests inside the computer lab feel just like the real NIELIT exam center. I scored an A grade on my first attempt without any stress.',
+      'Weekly CBT mock tests and LibreOffice practice inside the lab feel just like the real NIELIT exam center.',
   },
   {
     id: 4,
     name: 'Farha Siddiqui',
-    course: 'PGDCA • Junior Software & Database Associate',
+    badge: 'PGDCA',
+    course: 'PGDCA Student',
     quote:
-      'Clean classrooms, punctual faculty, and genuine doubt-clearing support. Even the online certificate verification and student portal make everything transparent.',
+      'Punctual faculty, clean classrooms, and online certificate verification keep learning disciplined and transparent.',
+  },
+  {
+    id: 5,
+    name: 'Neha Verma',
+    badge: 'ADCA',
+    course: 'ADCA Student',
+    quote:
+      'Bilingual teaching with printed lab sheets made MS Office, Photoshop, and CorelDRAW effortless to master.',
+  },
+  {
+    id: 6,
+    name: 'Ankit Kumar Gupta',
+    badge: 'ADCA',
+    course: 'ADCA Graduate',
+    quote:
+      'Hands-on practice creating GST invoices, vouchers, and stock reports prepared me directly for billing jobs.',
+  },
+  {
+    id: 7,
+    name: 'Priyanka Tiwari',
+    badge: 'PGDCA',
+    course: 'PGDCA Graduate',
+    quote:
+      'Writing relational SQL queries and presenting our project viva at Karamaha-Dhani gave me real job readiness.',
+  },
+  {
+    id: 8,
+    name: 'Mohammad Danish',
+    badge: 'NIELIT CCC',
+    course: 'NIELIT CCC Qualifier',
+    quote:
+      'From shortcuts to DigiLocker and digital finance, SRL mock exams covered every unit for exam success.',
+  },
+  {
+    id: 9,
+    name: 'Sonal Chauhan',
+    badge: 'ADCA',
+    course: 'ADCA Graduate',
+    quote:
+      'Supportive guidance from Mr. Parmod Yadav and daily typing drills improved both my speed and accuracy.',
   },
 ];
 

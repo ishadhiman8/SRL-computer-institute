@@ -25,8 +25,17 @@ import {
 import { INSTITUTE_INFO } from '../data/institute';
 
 const ABOUT_ROUTES = ['/about', '/director-message', '/prospectus'];
+const FACULTY_ROUTES = [
+  '/faculty',
+  '/franchise/apply',
+  '/our-centers',
+  '/accreditations',
+  '/franchise/agreement',
+  '/sample-certificate',
+];
 const STUDENT_ROUTES = [
   '/admission',
+  '/student-login',
   '/student-zone/verify-registration',
   '/student-zone/verify-certificate',
   '/student-zone/admit-card',
@@ -51,8 +60,20 @@ const NAV_ITEMS = [
     label: 'Courses', to: '/courses', icon: BookOpen
   },
 
-  { label: 'Faculty', to: '/faculty', icon: Users },
-  { label: 'Admission', to: '/admission', icon: GraduationCap, matchRoutes: STUDENT_ROUTES },
+  {
+    label: 'Faculty',
+    to: '/faculty',
+    icon: Users,
+    matchRoutes: FACULTY_ROUTES,
+    children: [
+      { label: 'Apply For Franchise', to: '/franchise/apply' },
+      { label: 'Our Centers', to: '/our-centers' },
+      { label: 'Franchise Agreement', to: '/franchise/agreement' },
+      { label: 'Marksheet & Certificate Sample', to: '/sample-certificate' },
+    ],
+  },
+
+  { label: 'Admission', to: '/admission' },
   { label: 'Gallery', shortLabel: 'Gallery', to: '/gallery', icon: Image },
   { label: 'FAQ', to: '/faq', icon: HelpCircle },
   { label: 'Contact Us', to: '/contact', icon: Phone },
@@ -299,7 +320,8 @@ export default function Navbar() {
             }
 
             const isOpen = activeDesktopMenu === item.label;
-            const alignRight = item.label === 'Gallery' || item.label === 'Student Zone';
+            const alignRight =
+              item.label === 'Gallery' || item.label === 'Student Zone' || item.label === 'Admission';
 
             return (
               <div

@@ -91,16 +91,16 @@ export default function FranchiseApplyPage() {
               </p>
               <div className="flex flex-wrap gap-2">
                 <Link
-                  to="/faculty"
+                  to="/franchise/agreement"
                   className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold"
                 >
-                  Meet Our Faculty
+                  Read Franchise Agreement
                 </Link>
                 <Link
-                  to="/contact"
+                  to="/our-centers"
                   className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold"
                 >
-                  Contact Head Office
+                  View Our Centers
                 </Link>
               </div>
             </div>

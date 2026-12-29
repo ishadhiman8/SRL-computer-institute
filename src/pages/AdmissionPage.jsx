@@ -128,7 +128,7 @@ export default function AdmissionPage() {
       <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {submittedEnquiry ? (
-            <div className="max-w-3xl mx-auto rounded-2xl border-2 border-[#cbe2f5] bg-white shadow-md overflow-hidden animate-fade-up">
+            <div className=" rounded-2xl border-2 border-[#cbe2f5] bg-white shadow-md overflow-hidden animate-fade-up">
               <div className="bg-[#0e79b8] px-6 py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <CheckCircle2 className="w-7 h-7 text-[#fde68a] shrink-0" />

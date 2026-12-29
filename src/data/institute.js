@@ -66,10 +66,10 @@ export const INSTITUTE_INFO = {
     },
   ],
   tickerNotices: [
-    { text: 'Admissions Open for Upcoming Session: PGDCA, CCC & ADCA Batches', to: '/admission' },
+    { text: 'Admissions Open: ADCA, PGDCA, NIELIT CCC, Office – MS IT, Tally, Hardware & Typing', to: '/admission' },
     { text: 'Online Exam Enroll Form & CBT Mock Lab Schedule Available for Active Learners', to: '/student-zone/exam-enroll' },
     { text: 'Verify Your Registration & Issued Diploma Certificate Online 24×7', to: '/student-zone/verify-certificate' },
-    { text: 'Explore Full Syllabus & Practical Lab Tracks for PGDCA, CCC & ADCA', to: '/courses' },
+    { text: 'Explore Full Syllabus & 1:1 Practical Lab Tracks Across All 11 Courses', to: '/courses' },
   ],
 };
 

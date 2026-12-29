@@ -90,24 +90,11 @@ export default function GalleryPage() {
         breadcrumb="Gallery"
       />
 
-      <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section className="py-10 sm:py-14 bg-white">
+        <div className="px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Photo vs Video Gallery Mode Switch (rciup.in inspired) */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#cbe2f5] pb-5">
-            <div className="inline-flex p-1 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5]">
-              <button
-                type="button"
-                onClick={() => setSearchParams({})}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer transition-all ${viewParam === 'photos'
-                  ? 'bg-[#11284d] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-[#11284d]'
-                  }`}
-              >
-                <Camera className="w-4 h-4" />
-                <span>Photo Gallery</span>
-              </button>
 
-            </div>
 
 
           </div>
@@ -122,18 +109,16 @@ export default function GalleryPage() {
                   className="group text-left bg-white rounded-2xl border border-[#cbe2f5] overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#11284d]/5 transition-all cursor-pointer flex flex-col"
                 >
                   <div
-                    className={`relative h-60 w-full overflow-hidden ${
-                      item.contain ? 'bg-white' : 'bg-[#f3f8fd]'
-                    }`}
+                    className={`relative h-60 w-full overflow-hidden ${item.contain ? 'bg-white' : 'bg-[#f3f8fd]'
+                      }`}
                   >
                     <img
                       src={item.image}
                       alt={item.title}
-                      className={`w-full h-full ${
-                        item.contain
-                          ? 'object-contain p-4'
-                          : 'object-cover object-[50%_20%] group-hover:scale-105'
-                      } transition-transform duration-500`}
+                      className={`w-full h-full ${item.contain
+                        ? 'object-contain p-4'
+                        : 'object-cover object-[50%_20%] group-hover:scale-105'
+                        } transition-transform duration-500`}
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-[#11284d]/0 group-hover:bg-[#11284d]/35 transition-colors flex items-center justify-center">

@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  Award,
   Bell,
   BookOpen,
+  Building2,
   ChevronLeft,
   ChevronRight,
   ClipboardEdit,
@@ -12,6 +14,7 @@ import {
   GraduationCap,
   Laptop,
   LogIn,
+  Quote,
   ShieldCheck,
   UserCheck,
 } from 'lucide-react';
@@ -26,10 +29,13 @@ import Reveal from '../components/Reveal';
 const STUDENT_ZONE_SERVICES = [
   {
     title: 'Admission Enquiry',
-    description: 'Apply online for diploma, NIELIT & software batches.',
+    description: 'Apply online for ADCA, PGDCA & NIELIT CCC batches.',
     to: '/admission',
     icon: GraduationCap,
     accent: 'bg-brand-gradient text-white',
+    cardTheme: 'from-[#f3f8fd] via-white to-[#e6f2fb] border-[#cbe2f5] hover:border-[#0e79b8] hover:shadow-[#0e79b8]/12',
+    topBar: 'from-[#11284d] via-[#0e79b8] to-[#149bd7]',
+    badgeTheme: 'bg-[#e6f2fb] text-[#0e79b8] border-[#cbe2f5]',
     badge: 'Apply Online',
   },
   {
@@ -38,6 +44,9 @@ const STUDENT_ZONE_SERVICES = [
     to: '/student-zone/verify-registration',
     icon: UserCheck,
     accent: 'bg-[#11284d] text-[#c8a762]',
+    cardTheme: 'from-white via-[#f3f8fd] to-[#e6f2fb] border-[#cbe2f5] hover:border-[#11284d] hover:shadow-[#11284d]/12',
+    topBar: 'from-[#11284d] to-[#149bd7]',
+    badgeTheme: 'bg-[#f3f8fd] text-[#11284d] border-[#cbe2f5]',
     badge: 'Reg. Lookup',
   },
   {
@@ -45,7 +54,10 @@ const STUDENT_ZONE_SERVICES = [
     description: 'Instant online authenticity check for issued diplomas.',
     to: '/student-zone/verify-certificate',
     icon: ShieldCheck,
-    accent: 'bg-[#e6f2fb] text-[#0e79b8]',
+    accent: 'bg-[#0e79b8] text-white',
+    cardTheme: 'from-[#e6f2fb] via-white to-[#f3f8fd] border-[#cbe2f5] hover:border-[#149bd7] hover:shadow-[#149bd7]/15',
+    topBar: 'from-[#0e79b8] to-[#149bd7]',
+    badgeTheme: 'bg-[#e6f2fb] text-[#0e79b8] border-[#cbe2f5]',
     badge: 'QR Seal',
   },
   {
@@ -53,7 +65,10 @@ const STUDENT_ZONE_SERVICES = [
     description: 'Fetch and print your semester examination hall ticket.',
     to: '/student-zone/admit-card',
     icon: FileCheck2,
-    accent: 'bg-[#e6f2fb] text-[#149bd7]',
+    accent: 'bg-[#149bd7] text-white',
+    cardTheme: 'from-[#f3f8fd] via-white to-[#e6f2fb] border-[#cbe2f5] hover:border-[#0e79b8] hover:shadow-[#0e79b8]/12',
+    topBar: 'from-[#149bd7] to-[#0e79b8]',
+    badgeTheme: 'bg-[#f3f8fd] text-[#0e79b8] border-[#cbe2f5]',
     badge: 'Exam Slip',
   },
   {
@@ -61,7 +76,10 @@ const STUDENT_ZONE_SERVICES = [
     description: 'Submit semester exam and practical slot preferences.',
     to: '/student-zone/exam-enroll',
     icon: ClipboardEdit,
-    accent: 'bg-[#e6f2fb] text-[#0e79b8]',
+    accent: 'bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5]',
+    cardTheme: 'from-white via-[#f3f8fd] to-[#e6f2fb] border-[#cbe2f5] hover:border-[#0e79b8] hover:shadow-[#0e79b8]/12',
+    topBar: 'from-[#0e79b8] to-[#11284d]',
+    badgeTheme: 'bg-[#e6f2fb] text-[#11284d] border-[#cbe2f5]',
     badge: 'Exam Form',
   },
   {
@@ -69,7 +87,10 @@ const STUDENT_ZONE_SERVICES = [
     description: 'Practice timed NIELIT CCC, ADCA & PGDCA mock tests.',
     to: '/student-zone/online-exam',
     icon: Laptop,
-    accent: 'bg-[#e6f2fb] text-[#149bd7]',
+    accent: 'bg-brand-gradient text-white',
+    cardTheme: 'from-[#e6f2fb] via-white to-[#f3f8fd] border-[#cbe2f5] hover:border-[#149bd7] hover:shadow-[#149bd7]/15',
+    topBar: 'from-[#0e79b8] to-[#149bd7]',
+    badgeTheme: 'bg-[#e6f2fb] text-[#0e79b8] border-[#cbe2f5]',
     badge: 'Mock CBT',
   },
   {
@@ -78,6 +99,9 @@ const STUDENT_ZONE_SERVICES = [
     to: '/student-login',
     icon: LogIn,
     accent: 'bg-[#11284d] text-white',
+    cardTheme: 'from-[#f3f8fd] via-white to-[#e6f2fb] border-[#cbe2f5] hover:border-[#11284d] hover:shadow-[#11284d]/12',
+    topBar: 'from-[#11284d] to-[#0e79b8]',
+    badgeTheme: 'bg-[#f3f8fd] text-[#11284d] border-[#cbe2f5]',
     badge: '24×7 Portal',
   },
   {
@@ -85,16 +109,65 @@ const STUDENT_ZONE_SERVICES = [
     description: 'View rules, timings, and sample certificates.',
     to: '/prospectus',
     icon: FileText,
-    accent: 'bg-[#f3f8fd] text-[#11284d] border border-[#cbe2f5]',
+    accent: 'bg-[#e6f2fb] text-[#11284d] border border-[#cbe2f5]',
+    cardTheme: 'from-white via-[#f3f8fd] to-[#e6f2fb] border-[#cbe2f5] hover:border-[#149bd7] hover:shadow-[#149bd7]/15',
+    topBar: 'from-[#149bd7] to-[#11284d]',
+    badgeTheme: 'bg-[#e6f2fb] text-[#0e79b8] border-[#cbe2f5]',
     badge: 'Course Guide',
   },
 ];
 
 export default function HomePage() {
   const [selectedCourse, setSelectedCourse] = useState(null);
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const [isTestimonialTransition, setIsTestimonialTransition] = useState(true);
+  const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
 
-  const visibleCourses = COURSES.filter((c) => c.featured).slice(0, 3);
+  const totalTestimonials = TESTIMONIALS.length;
+  const extendedTestimonials = [...TESTIMONIALS, ...TESTIMONIALS.slice(0, 3)];
+  const activeTestimonial = testimonialIndex % totalTestimonials;
+
+  useEffect(() => {
+    if (isTestimonialPaused) return undefined;
+    const timer = setInterval(() => {
+      setIsTestimonialTransition(true);
+      setTestimonialIndex((prev) => (prev >= totalTestimonials ? 1 : prev + 1));
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [isTestimonialPaused, totalTestimonials]);
+
+  useEffect(() => {
+    if (testimonialIndex !== totalTestimonials) return undefined;
+    const resetTimer = setTimeout(() => {
+      setIsTestimonialTransition(false);
+      setTestimonialIndex(0);
+    }, 720);
+    return () => clearTimeout(resetTimer);
+  }, [testimonialIndex, totalTestimonials]);
+
+  useEffect(() => {
+    if (isTestimonialTransition) return undefined;
+    let frame2 = 0;
+    const frame1 = requestAnimationFrame(() => {
+      frame2 = requestAnimationFrame(() => setIsTestimonialTransition(true));
+    });
+    return () => {
+      cancelAnimationFrame(frame1);
+      cancelAnimationFrame(frame2);
+    };
+  }, [isTestimonialTransition]);
+
+  const handleNextTestimonial = () => {
+    setIsTestimonialTransition(true);
+    setTestimonialIndex((prev) => (prev >= totalTestimonials ? 1 : prev + 1));
+  };
+
+  const handlePrevTestimonial = () => {
+    setIsTestimonialTransition(true);
+    setTestimonialIndex((prev) => (prev <= 0 ? totalTestimonials - 1 : prev - 1));
+  };
+
+  const visibleCourses = COURSES;
 
   const previewGallery = GALLERY_ITEMS.slice(0, 3);
 
@@ -102,8 +175,8 @@ export default function HomePage() {
     <div>
       {/* Latest News Marquee Ticker (rciup.in inspired) */}
       <div className="bg-[#e6f2fb] border-b border-[#cbe2f5]/80 text-xs sm:text-sm overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center h-10 gap-3">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brand-gradient text-white text-[11px] font-bold uppercase tracking-wider shrink-0">
+        <div className=" px-4 sm:px-6 lg:px-2 flex items-center h-10 gap-3">
+          <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-brand-gradient text-white text-[11px] font-bold uppercase tracking-wider shrink-0">
             <Bell className="w-3 h-3" />
             Latest News
           </span>
@@ -136,7 +209,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#11284d]/92 via-[#11284d]/72 to-[#11284d]/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#11284d]/65 via-transparent to-transparent" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
             <div className="max-w-5xl space-y-5 sm:space-y-6 animate-fade-up">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-[#c8a762]/45 text-xs font-semibold text-sky-100">
@@ -190,7 +263,7 @@ export default function HomePage() {
 
       {/* Stats Strip */}
       <section className="bg-[#11284d] text-white border-y border-[#b29556]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
+        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-9">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {INSTITUTE_INFO.stats.map((stat) => (
               <div key={stat.label} className="border-l-2 border-[#c8a762]/70 pl-4">
@@ -206,8 +279,8 @@ export default function HomePage() {
       </section>
 
       {/* Complete 8-Tile Student Zone Launchpad (rciup.in inspired) */}
-      <section className="py-10 bg-gradient-to-b from-[#f3f8fd] to-white border-b border-[#cbe2f5]/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-12 bg-gradient-to-b from-[#f3f8fd] to-white border-b border-[#cbe2f5]/80">
+        <div className=" px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div className="min-w-0 flex-1">
@@ -235,14 +308,21 @@ export default function HomePage() {
                 <Reveal key={item.title} delay={idx * 45}>
                   <Link
                     to={item.to}
-                    className="group h-full bg-white rounded-2xl p-5 border border-[#cbe2f5] shadow-xs hover:shadow-lg hover:shadow-[#11284d]/5 hover:border-[#149bd7] transition-all duration-300 flex flex-col justify-between"
+                    className={`group relative overflow-hidden h-full bg-gradient-to-br ${item.cardTheme} rounded-2xl p-5 border shadow-xs hover:-translate-y-1.5 hover:shadow-xl transition-all duration-300 ease-out flex flex-col justify-between`}
                   >
+                    <span
+                      className={`absolute top-0 left-0 h-1 w-0 group-hover:w-full bg-gradient-to-r ${item.topBar} transition-all duration-300`}
+                    />
                     <div>
                       <div className="flex items-center justify-between mb-3.5">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${item.accent}`}>
+                        <div
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-xs group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 ${item.accent}`}
+                        >
                           <Icon className="w-5 h-5" />
                         </div>
-                        <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#f3f8fd] text-[#0e79b8] border border-[#cbe2f5]">
+                        <span
+                          className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-colors group-hover:bg-white ${item.badgeTheme}`}
+                        >
                           {item.badge}
                         </span>
                       </div>
@@ -253,7 +333,7 @@ export default function HomePage() {
                         {item.description}
                       </p>
                     </div>
-                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#0e79b8] group-hover:translate-x-1 transition-transform">
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#0e79b8] group-hover:translate-x-1.5 transition-transform duration-300">
                       <span>Open Service</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
@@ -267,10 +347,10 @@ export default function HomePage() {
 
       {/* Welcome, Director Message & Affiliations (rciup.in inspired) */}
       <section className="py-10 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            {/* Left Side — Same height as right */}
-            <div className="h-full flex flex-col justify-between space-y-6 rounded-3xl bg-white border border-[#cbe2f5] p-6 sm:p-8 shadow-sm">
+        <div className=" px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-7 gap-8 items-stretch">
+            {/* Left Side (4/7 of 7xl) — One-column affiliations grid */}
+            <div className="lg:col-span-4 h-full flex flex-col justify-between space-y-6 rounded-3xl bg-white border border-[#cbe2f5] p-6 sm:p-8 shadow-sm">
               <div className="space-y-4">
                 <SectionHeading
                   align="left"
@@ -285,7 +365,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-3.5 pt-2">
+              <div className="grid grid-cols-1 gap-3 pt-2">
                 {INSTITUTE_INFO.accreditations.map((acc) => (
                   <div
                     key={acc.title}
@@ -303,59 +383,56 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right Side — Centered Director Image with Title & Paragraph Below */}
-            <div className="h-full bg-[#f3f8fd] rounded-3xl p-6 sm:p-8 border border-[#cbe2f5] shadow-sm flex flex-col items-center justify-between text-center space-y-5">
-              <div className="w-full flex flex-col items-center space-y-4">
+            {/* Right Side (3/7 of 7xl) — Larger Director image scaling to match left column */}
+            <div className="lg:col-span-3 h-full bg-[#f3f8fd] rounded-3xl p-3 sm:p-4 border border-[#cbe2f5] shadow-sm flex flex-col items-center justify-between text-center gap-5">
+              <div className="w-full max-w-[280px] flex-1 min-h-[200px] sm:min-h-[300px] rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white mx-auto">
                 <img
                   src="/images/faculty-director.jpg"
                   alt="Mr. Parmod Yadav — Director"
-                  className="w-36 h-40 sm:w-40 sm:h-44 rounded-2xl object-cover object-top border-4 border-white shadow-md mx-auto"
+                  className="w-full h-full object-cover object-top"
                 />
+              </div>
 
-                <div className="space-y-1">
+              <div className="space-y-3 w-full flex flex-col items-center">
+                <div className="space-y-0.5">
                   <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#0e79b8]">
                     Director’s Desk
                   </span>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-[#11284d]">
+                  <h3 className="font-display font-bold text-xl text-[#11284d]">
                     Mr. Parmod Yadav
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600">
+                  <p className="text-xs text-slate-600">
                     Director • SRL Computer Institute
                   </p>
                 </div>
 
-                <p className="text-sm sm:text-base text-slate-700 leading-relaxed italic max-w-md bg-white/85 rounded-2xl p-4 sm:p-5 border border-[#cbe2f5]/80">
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic bg-white/85 rounded-2xl p-3.5 sm:p-4 border border-[#cbe2f5]/80">
                   “Our mission is simple: ensure every student—whether from a rural town or city—gains
                   practical mastery over computers, verified credentials, and career confidence.”
                 </p>
-              </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                 <Link
                   to="/director-message"
                   className="px-5 py-2.5 rounded-xl bg-[#11284d] text-white text-xs sm:text-sm font-semibold hover:bg-[#0e79b8] transition-colors"
                 >
                   Read Full Message
                 </Link>
-
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Course We Provide — Interactive 5-Stream Filter (rciup.in inspired) */}
-      <section className="py-10 sm:py-16 bg-[#f3f8fd] border-y border-[#cbe2f5]/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Course We Provide — Interactive Stream Filter */}
+      <section className="py-10 sm:py-14 bg-[#f3f8fd] border-y border-[#cbe2f5]/80">
+        <div className=" px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               badge="Courses We Provide"
-              title="Diploma, NIELIT & Software Programs"
-              subtitle="Open any program card to view full semester modules, eligibility, and career roles."
+              title="Diploma, NIELIT, Tally & Skill Courses"
+              subtitle="Open any program card to view full syllabus modules, eligibility, and career roles."
             />
           </Reveal>
-
-
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
             {visibleCourses.map((course) => (
@@ -363,7 +440,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <Link
               to="/courses"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white hover:bg-[#e6f2fb] text-[#11284d] border border-[#cbe2f5] font-semibold text-sm transition-colors shadow-xs"
@@ -377,7 +454,7 @@ export default function HomePage() {
 
       {/* Photo & Video Gallery Preview (rciup.in inspired) */}
       <section className="py-9 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className=" px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="min-w-0 flex-1">
               <SectionHeading
@@ -429,67 +506,198 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            badge="Student Voices"
-            title="Trusted by Thousands of Graduates"
-            subtitle="Alumni stories from SRL Computer Institute."
-          />
+      {/* Stepped Auto-Sliding Testimonials with Card Hover Color Animation */}
+      <section
+        className="relative py-12 sm:py-14 bg-gradient-to-b from-white via-[#f3f8fd] to-white border-t border-[#cbe2f5]/70 overflow-hidden"
+        onMouseEnter={() => setIsTestimonialPaused(true)}
+        onMouseLeave={() => setIsTestimonialPaused(false)}
+      >
+        <div className="relative z-10  px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-4xl mx-auto space-y-2.5 mb-8">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white text-[#0e79b8] border border-[#cbe2f5] text-xs font-semibold tracking-wide uppercase shadow-xs">
+              Testimonials
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#11284d] tracking-tight">
+              What Our Students <span className="text-[#0e79b8]">Say About Us</span>
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl mx-auto">
+              Hear from students who enhanced their computer skills through practical 1:1 lab
+              training in ADCA, PGDCA, and NIELIT CCC at SRL Computer Institute, Karamaha-Dhani.
+            </p>
+          </div>
 
-          <div className="mt-12 max-w-4xl mx-auto">
-            <div className="bg-[#f3f8fd] rounded-3xl p-7 sm:p-10 border border-[#cbe2f5] shadow-lg shadow-[#11284d]/5 relative">
-              <blockquote className="text-lg sm:text-xl font-medium text-[#11284d] leading-relaxed">
-                “{TESTIMONIALS[activeTestimonial].quote}”
-              </blockquote>
-
-              <div className="mt-7 pt-6 border-t border-[#cbe2f5]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <div className="font-display font-bold text-[#11284d]">
-                    {TESTIMONIALS[activeTestimonial].name}
-                  </div>
-                  <div className="text-xs sm:text-sm text-[#0e79b8] font-medium">
-                    {TESTIMONIALS[activeTestimonial].course}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveTestimonial((prev) => (prev === 0 ? TESTIMONIALS.length - 1 : prev - 1))
-                    }
-                    aria-label="Previous testimonial"
-                    className="p-2.5 rounded-xl border border-[#cbe2f5] bg-white hover:bg-[#e6f2fb] text-[#11284d] transition-colors cursor-pointer"
+          <div className="overflow-hidden py-2 -mx-1 px-1">
+            <div
+              className={`testimonial-slider-track items-stretch ${isTestimonialTransition
+                ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                : 'transition-none'
+                }`}
+              style={{ '--slide-step': testimonialIndex }}
+            >
+              {extendedTestimonials.map((t, index) => {
+                const isLeadCard = index % totalTestimonials === activeTestimonial;
+                return (
+                  <article
+                    key={`${t.id}-${index}`}
+                    className={`group testimonial-slide-card relative overflow-hidden rounded-2xl bg-white border p-5 transition-all duration-500 flex flex-col justify-between hover:-translate-y-1.5 hover:border-[#0e79b8] hover:shadow-xl hover:shadow-[#11284d]/15 ${isLeadCard
+                      ? 'border-[#0e79b8]/60 shadow-lg shadow-[#0e79b8]/10'
+                      : 'border-[#cbe2f5] shadow-md shadow-[#11284d]/5'
+                      }`}
                   >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveTestimonial((prev) => (prev === TESTIMONIALS.length - 1 ? 0 : prev + 1))
-                    }
-                    aria-label="Next testimonial"
-                    className="p-2.5 rounded-xl border border-[#cbe2f5] bg-white hover:bg-[#e6f2fb] text-[#11284d] transition-colors cursor-pointer"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
+                    {/* Smooth Royal Navy -> Cerulean Hover Background */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#11284d] via-[#123363] to-[#0e79b8] opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out"
+                    />
+
+                    <div className="relative z-10 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors duration-300 ${isLeadCard
+                            ? 'bg-brand-gradient text-white shadow-xs group-hover:bg-none group-hover:bg-white/15 group-hover:text-white'
+                            : 'bg-[#e6f2fb] text-[#0e79b8] group-hover:bg-white/15 group-hover:text-white'
+                            }`}
+                        >
+                          <Quote className="w-3.5 h-3.5" />
+                        </span>
+
+                      </div>
+                      <p className="text-sm text-slate-600 leading-relaxed text-left transition-colors duration-300 group-hover:text-sky-50/95">
+                        “{t.quote}”
+                      </p>
+                    </div>
+
+                    <div className="relative z-10 mt-4">
+                      <div className="font-display font-bold text-sm sm:text-base text-[#11284d] transition-colors duration-300 group-hover:text-white">
+                        {t.name}
+                      </div>
+                      <div className="text-xs font-semibold text-[#0e79b8] mt-0.5 transition-colors duration-300 group-hover:text-[#7dd3fc]">
+                        {t.course}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
+          </div>
 
-            <div className="mt-5 flex justify-center gap-2">
-              {TESTIMONIALS.map((t, i) => (
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <button
+              type="button"
+              onClick={handlePrevTestimonial}
+              aria-label="Previous testimonial"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#cbe2f5] text-[#11284d] hover:bg-[#0e79b8] hover:text-white hover:border-[#0e79b8] shadow-xs flex items-center justify-center transition-all"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {TESTIMONIALS.map((item, idx) => (
                 <button
-                  key={t.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => setActiveTestimonial(i)}
-                  aria-label={`View testimonial from ${t.name}`}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${i === activeTestimonial ? 'w-8 bg-brand-gradient' : 'w-2 bg-[#cbe2f5] hover:bg-[#9fd0f0]'
+                  onClick={() => {
+                    setIsTestimonialTransition(true);
+                    setTestimonialIndex(idx);
+                  }}
+                  aria-label={`View testimonial ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${activeTestimonial === idx
+                    ? 'w-7 bg-[#0e79b8]'
+                    : 'w-2 bg-[#cbe2f5] hover:bg-[#149bd7]'
                     }`}
                 />
               ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNextTestimonial}
+              aria-label="Next testimonial"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#cbe2f5] text-[#11284d] hover:bg-[#0e79b8] hover:text-white hover:border-[#0e79b8] shadow-xs flex items-center justify-center transition-all"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 5 Simple Steps Section */}
+      <section className="py-16 lg:py-20 bg-[#f3f8fd] border-t border-b border-[#cbe2f5]/70">
+        <div className=" px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#11284d] tracking-tight leading-tight">
+              Start Your Learning Journey
+              <span className="block text-[#0e79b8] mt-1">In 5 Simple Steps</span>
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Joining SRL Computer Institute at Karamaha-Dhani, Maharajaganj is simple and transparent.
+              Follow these five steps to enroll in ADCA, PGDCA, or NIELIT CCC and build practical
+              career-ready computer skills.
+            </p>
+          </div>
+
+          <div className="relative mt-14">
+            <div
+              className="hidden lg:block absolute top-14 left-10 right-10 h-0.5 bg-[#cbe2f5]"
+              aria-hidden="true"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 items-stretch">
+              {[
+                {
+                  number: '1',
+                  title: 'Visit Our Institute',
+                  desc: 'Visit SRL Computer Institute at Karamaha-Dhani, Maharajaganj and meet our counselors.',
+                  icon: Building2,
+                },
+                {
+                  number: '2',
+                  title: 'Choose Your Course',
+                  desc: 'Select from ADCA, PGDCA, or NIELIT CCC aligned with your study and career goals.',
+                  icon: BookOpen,
+                },
+                {
+                  number: '3',
+                  title: 'Complete Registration',
+                  desc: 'Submit your admission enquiry form and confirm your preferred batch enrollment.',
+                  icon: FileCheck2,
+                },
+                {
+                  number: '4',
+                  title: 'Start Learning',
+                  desc: 'Attend smart classroom sessions and practice daily on dedicated 1:1 lab systems.',
+                  icon: Laptop,
+                },
+                {
+                  number: '5',
+                  title: 'Get Certified',
+                  desc: 'Clear your final assessment and earn an online verifiable diploma or certificate.',
+                  icon: Award,
+                },
+              ].map((step) => {
+                const StepIcon = step.icon;
+                return (
+                  <div
+                    key={step.number}
+                    className="group relative h-full bg-white rounded-2xl border border-[#cbe2f5] pt-10 pb-7 px-5 text-center shadow-sm hover:shadow-md hover:border-[#0e79b8] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center"
+                  >
+                    <span className="absolute -top-4 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#11284d] group-hover:bg-[#0e79b8] text-white font-display font-bold text-sm flex items-center justify-center shadow-sm ring-4 ring-[#f3f8fd] transition-colors duration-300">
+                      {step.number}
+                    </span>
+
+                    <div className="w-14 h-14 rounded-2xl bg-brand-gradient text-white flex items-center justify-center shadow-sm mb-5">
+                      <StepIcon className="w-6 h-6" />
+                    </div>
+
+                    <h3 className="font-display font-bold text-base sm:text-lg text-[#11284d] leading-snug">
+                      {step.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm text-slate-600 leading-relaxed flex-1">
+                      {step.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

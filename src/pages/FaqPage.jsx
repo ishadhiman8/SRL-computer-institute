@@ -26,11 +26,10 @@ export default function FaqPage() {
               return (
                 <div
                   key={faq.id}
-                  className={`rounded-2xl border transition-all ${
-                    isOpen
+                  className={`rounded-2xl border transition-all ${isOpen
                       ? 'border-[#149bd7] bg-[#f3f8fd]/75 shadow-sm'
                       : 'border-[#cbe2f5] bg-white hover:border-[#149bd7]/60'
-                  }`}
+                    }`}
                 >
                   <button
                     type="button"
@@ -52,9 +51,8 @@ export default function FaqPage() {
                       </div>
                     </div>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#149bd7] shrink-0 transition-transform duration-300 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
+                      className={`w-5 h-5 text-[#149bd7] shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''
+                        }`}
                     />
                   </button>
 
