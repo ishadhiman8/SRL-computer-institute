@@ -27,7 +27,7 @@ export const FACULTY_MEMBERS = [
   },
   {
     id: 'rohit-verma',
-    name: 'Er. Rohit Verma',
+    name: 'Mr. Rohit Verma',
     role: 'Lead Computer Instructor',
     subject: 'ADCA, Python & NIELIT CCC',
     department: 'Programming & Web',
@@ -53,7 +53,7 @@ export const FACULTY_MEMBERS = [
   },
   {
     id: 'vikash-pandey',
-    name: 'Er. Vikash Pandey',
+    name: 'Mr. Vikash Pandey',
     role: 'Senior Hardware Instructor',
     subject: 'Hardware Maintenance (DHM) & ADHN',
     department: 'Hardware & Infrastructure',
@@ -92,7 +92,7 @@ export const FACULTY_MEMBERS = [
   },
   {
     id: 'deepak-chaurasia',
-    name: 'Er. Deepak Chaurasia',
+    name: 'Mr. Deepak Chaurasia',
     role: 'Senior Web & App Mentor',
     subject: 'Web Technology (DWT) & E-Commerce (DECA)',
     department: 'Programming & Web',
@@ -170,7 +170,7 @@ export const FACULTY_MEMBERS = [
   },
   {
     id: 'prashant-gupta',
-    name: 'Er. Prashant Gupta',
+    name: 'Mr. Prashant Gupta',
     role: 'IT Systems & Cloud Instructor',
     subject: 'Advance IT (ADIT) & App Management (DAM)',
     department: 'Programming & Web',

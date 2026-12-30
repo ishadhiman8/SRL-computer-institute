@@ -33,7 +33,7 @@ export default function FacultyPage() {
 
       {/* Faculty Directory Grid */}
       <section className="py-10 sm:py-14 bg-[#f3f8fd]/50">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className=" px-3 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-3 border border-[#cbe2f5] rounded-2xl overflow-hidden shadow-xs bg-white">
             {visibleFaculty.map((member, idx) => {
               const isShadedTwoCol = (Math.floor(idx / 2) + (idx % 2)) % 2 === 1;
@@ -43,11 +43,9 @@ export default function FacultyPage() {
               return (
                 <article
                   key={member.id}
-                  className={`flex flex-col sm:flex-row items-center gap-3 sm:gap-4 p-3.5 sm:p-5 border-b border-[#cbe2f5] max-lg:odd:border-r ${
-                    hasRightBorderThreeCol ? 'lg:border-r' : 'lg:border-r-0'
-                  } transition-colors hover:bg-[#e6f2fb]/55 ${
-                    isShadedTwoCol ? 'bg-[#f3f8fd]' : 'bg-white'
-                  } ${isShadedThreeCol ? 'lg:bg-[#f3f8fd]' : 'lg:bg-white'}`}
+                  className={`flex flex-col sm:flex-row items-center gap-3 sm:gap-4 p-3.5 sm:p-5 border-b border-[#cbe2f5] max-lg:odd:border-r ${hasRightBorderThreeCol ? 'lg:border-r' : 'lg:border-r-0'
+                    } transition-colors hover:bg-[#e6f2fb]/55 ${isShadedTwoCol ? 'bg-[#f3f8fd]' : 'bg-white'
+                    } ${isShadedThreeCol ? 'lg:bg-[#f3f8fd]' : 'lg:bg-white'}`}
                 >
                   <div className="w-20 h-24 sm:w-22 sm:h-26 lg:w-24 lg:h-28 shrink-0 rounded-xl overflow-hidden border border-[#cbe2f5] bg-[#f3f8fd] shadow-xs">
                     <img
