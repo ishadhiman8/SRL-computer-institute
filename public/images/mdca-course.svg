@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="gradNavy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1933"/>
+      <stop offset="55%" stop-color="#11284d"/>
+      <stop offset="100%" stop-color="#0e79b8"/>
+    </linearGradient>
+    <linearGradient id="gradCerulean" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11284d"/>
+      <stop offset="55%" stop-color="#0e79b8"/>
+      <stop offset="100%" stop-color="#149bd7"/>
+    </linearGradient>
+    <linearGradient id="gradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6f2fb"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#gradLight)"/>
+  <circle cx="720" cy="70" r="160" fill="#149bd7" fill-opacity="0.16"/>
+  <circle cx="90" cy="400" r="140" fill="#11284d" fill-opacity="0.12"/>
+
+  <!-- Top Brand Pill -->
+  <rect x="44" y="34" width="232" height="30" rx="15" fill="#11284d" fill-opacity="1" stroke="#c8a762" stroke-opacity="0.6" stroke-width="1"/>
+  <circle cx="62" cy="49" r="4.5" fill="#c8a762"/>
+  <text x="74" y="54" font-family="sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.1" fill="#ffffff">SRL COMPUTER INSTITUTE</text>
+
+  <!-- Stream Badge -->
+  <rect x="290" y="34" width="184" height="30" rx="15" fill="#e6f2fb" fill-opacity="1"/>
+  <text x="382" y="53" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#0e79b8">MASTER ACCOUNTING DIPLOMA</text>
+
+  <!-- Main Title -->
+  <text x="44" y="118" font-family="sans-serif" font-size="35" font-weight="800" fill="#11284d">Master Diploma in</text>
+  <text x="44" y="160" font-family="sans-serif" font-size="35" font-weight="800" fill="#11284d">Computer Accounting</text>
+  <text x="44" y="198" font-family="sans-serif" font-size="16" font-weight="600" fill="#0e79b8">Advanced ERP, GST Returns &amp; MIS Reports</text>
+  <rect x="44" y="216" width="110" height="4" rx="2" fill="#c8a762"/>
+
+  <!-- Topic Chips -->
+  
+        <rect x="44" y="248" width="198" height="36" rx="10" fill="#ffffff" fill-opacity="0.92" stroke="#cbe2f5" stroke-opacity="0.45" stroke-width="1.2"/>
+        <circle cx="62" cy="266" r="5" fill="#149bd7"/>
+        <text x="75" y="271" font-family="sans-serif" font-size="13.5" font-weight="600" fill="#11284d">TallyPrime GST Pro</text>
+      
+
+        <rect x="256" y="248" width="198" height="36" rx="10" fill="#ffffff" fill-opacity="0.92" stroke="#cbe2f5" stroke-opacity="0.45" stroke-width="1.2"/>
+        <circle cx="274" cy="266" r="5" fill="#149bd7"/>
+        <text x="287" y="271" font-family="sans-serif" font-size="13.5" font-weight="600" fill="#11284d">TDS &amp; Payroll Mgmt</text>
+      
+
+        <rect x="44" y="296" width="198" height="36" rx="10" fill="#ffffff" fill-opacity="0.92" stroke="#cbe2f5" stroke-opacity="0.45" stroke-width="1.2"/>
+        <circle cx="62" cy="314" r="5" fill="#149bd7"/>
+        <text x="75" y="319" font-family="sans-serif" font-size="13.5" font-weight="600" fill="#11284d">Inventory &amp; Auditing</text>
+      
+
+        <rect x="256" y="296" width="198" height="36" rx="10" fill="#ffffff" fill-opacity="0.92" stroke="#cbe2f5" stroke-opacity="0.45" stroke-width="1.2"/>
+        <circle cx="274" cy="314" r="5" fill="#149bd7"/>
+        <text x="287" y="319" font-family="sans-serif" font-size="13.5" font-weight="600" fill="#11284d">Excel Financial MIS</text>
+      
+
+  <!-- Bespoke Subject Illustration -->
+  
+        <rect x="505" y="92" width="245" height="220" rx="18" fill="#ffffff" fill-opacity="0.95" stroke="#cbe2f5" stroke-opacity="0.55" stroke-width="2"/>
+        <rect x="530" y="220" width="32" height="65" rx="6" fill="#0e79b8"/>
+        <rect x="576" y="182" width="32" height="103" rx="6" fill="#149bd7"/>
+        <rect x="622" y="148" width="32" height="137" rx="6" fill="#c8a762"/>
+        <rect x="668" y="122" width="32" height="163" rx="6" fill="#11284d"/>
+        <path d="M535 162 L592 135 L638 118 L684 102" fill="none" stroke="#0e79b8" stroke-width="3" stroke-linecap="round"/>
+      
+
+  <!-- Bottom Campus Bar -->
+  <rect x="0" y="396" width="800" height="54" fill="#11284d" fill-opacity="0.96"/>
+  <text x="44" y="428" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">100% Practical 1:1 Computer Lab</text>
+  <text x="320" y="428" font-family="sans-serif" font-size="13" font-weight="600" fill="#c8a762">ISO 9001:2015 Certified</text>
+  <text x="530" y="428" font-family="sans-serif" font-size="13" font-weight="600" fill="#7dd3fc">Online Verifiable Credential</text>
+</svg>

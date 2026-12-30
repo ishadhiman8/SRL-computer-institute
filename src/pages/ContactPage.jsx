@@ -67,14 +67,14 @@ export default function ContactPage() {
         />
 
         <div className="relative z-10  px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-            <Reveal delay={0} className="h-full">
-              <div className="group relative overflow-hidden h-full p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
-                  <Phone className="w-5 h-5" />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
+            <Reveal delay={0} className="h-full min-w-0">
+              <div className="group relative overflow-hidden h-full p-3.5 sm:p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-1.5 sm:space-y-2">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
+                  <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <h2 className="font-display font-bold text-[#11284d] text-base">Call Us</h2>
-                <div className="space-y-1 text-sm font-semibold text-[#0e79b8]">
+                <h2 className="font-display font-bold text-[#11284d] text-sm sm:text-base">Call Us</h2>
+                <div className="space-y-1 text-[11px] sm:text-sm font-semibold text-[#0e79b8]">
                   {INSTITUTE_INFO.phones.map((num) => (
                     <a
                       key={num}
@@ -92,13 +92,13 @@ export default function ContactPage() {
               </div>
             </Reveal>
 
-            <Reveal delay={90} className="h-full">
-              <div className="group relative overflow-hidden h-full p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
-                  <Mail className="w-5 h-5" />
+            <Reveal delay={90} className="h-full min-w-0">
+              <div className="group relative overflow-hidden h-full p-3.5 sm:p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-1.5 sm:space-y-2">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
+                  <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <h2 className="font-display font-bold text-[#11284d] text-base">Email Us</h2>
-                <div className="space-y-1 text-sm font-semibold text-[#0e79b8] break-all">
+                <h2 className="font-display font-bold text-[#11284d] text-sm sm:text-base">Email Us</h2>
+                <div className="space-y-1 text-[11px] sm:text-sm font-semibold text-[#0e79b8] break-all">
                   <a href={`mailto:${INSTITUTE_INFO.email}`} className="block hover:text-[#11284d] transition-colors">
                     {INSTITUTE_INFO.email}
                   </a>
@@ -113,14 +113,16 @@ export default function ContactPage() {
               </div>
             </Reveal>
 
-            <Reveal delay={180} className="h-full">
-              <div className="group relative overflow-hidden h-full p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
-                  <Clock className="w-5 h-5" />
+            <Reveal delay={180} className="h-full min-w-0">
+              <div className="group relative overflow-hidden h-full p-3.5 sm:p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-1.5 sm:space-y-2">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
+                  <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <h2 className="font-display font-bold text-[#11284d] text-base">Visiting &amp; Lab Hours</h2>
-                <p className="text-sm font-semibold text-[#0e79b8]">{INSTITUTE_INFO.timings}</p>
-                <p className="text-xs text-slate-600">Sunday: Special CBT Exams Only</p>
+                <h2 className="font-display font-bold text-[#11284d] text-sm sm:text-base leading-snug">
+                  Visiting &amp; Lab Hours
+                </h2>
+                <p className="text-[11px] sm:text-sm font-semibold text-[#0e79b8]">{INSTITUTE_INFO.timings}</p>
+                <p className="text-[10px] sm:text-xs text-slate-600">Sunday: Special CBT Exams Only</p>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#11284d] via-[#0e79b8] to-[#149bd7] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
@@ -128,14 +130,16 @@ export default function ContactPage() {
               </div>
             </Reveal>
 
-            <Reveal delay={270} className="h-full">
-              <div className="group relative overflow-hidden h-full p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-2">
-                <div className="w-10 h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
-                  <MapPin className="w-5 h-5" />
+            <Reveal delay={270} className="h-full min-w-0">
+              <div className="group relative overflow-hidden h-full p-3.5 sm:p-6 rounded-2xl bg-white/95 border border-[#cbe2f5] shadow-xs hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#11284d]/10 hover:border-[#0e79b8] transition-all duration-300 space-y-1.5 sm:space-y-2">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center group-hover:bg-[#d6ecfc] group-hover:text-[#11284d] group-hover:border-[#149bd7] group-hover:scale-110 transition-all duration-300">
+                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <h2 className="font-display font-bold text-[#11284d] text-base">Office Address</h2>
-                <p className="text-sm font-semibold text-[#0e79b8]">KARAMAHA-DHANI, MAHARAJAGANJ</p>
-                <p className="text-xs text-slate-600">Uttar Pradesh - 273161</p>
+                <h2 className="font-display font-bold text-[#11284d] text-sm sm:text-base">Office Address</h2>
+                <p className="text-[11px] sm:text-sm font-semibold text-[#0e79b8] break-words leading-snug">
+                  KARAMAHA-DHANI, MAHARAJAGANJ
+                </p>
+                <p className="text-[10px] sm:text-xs text-slate-600">Uttar Pradesh - 273161</p>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#11284d] via-[#0e79b8] to-[#149bd7] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
@@ -341,10 +345,10 @@ export default function ContactPage() {
           <div className="rounded-3xl border border-[#cbe2f5] bg-[#f3f8fd] overflow-hidden shadow-sm">
             <div className="px-6 py-5 border-b border-[#cbe2f5] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
               <div>
-                <h2 className="font-display text-xl font-bold text-[#11284d] xl:whitespace-nowrap">
+                <h2 className="font-display text-xl font-bold text-[#11284d]">
                   Campus Location Map
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-0.5 xl:whitespace-nowrap">
+                <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                   Karamaha-Dhani, Maharajaganj, Uttar Pradesh - 273161
                 </p>
               </div>

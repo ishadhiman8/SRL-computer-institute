@@ -142,7 +142,7 @@ export default function Navbar() {
       {/* Top Institutional Utility Bar */}
       <div className="bg-[#0a1933] text-slate-100 text-xs border-b border-[#b29556]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 sm:gap-5 truncate">
+          <div className="min-w-0 flex items-center gap-3 sm:gap-5 truncate">
             <a
               href={`tel:${INSTITUTE_INFO.phone.replace(/\s+/g, '')}`}
               className="inline-flex items-center gap-1.5 hover:text-white transition-colors"

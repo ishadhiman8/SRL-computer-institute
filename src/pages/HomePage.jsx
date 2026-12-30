@@ -175,7 +175,7 @@ export default function HomePage() {
     <div>
       {/* Latest News Marquee Ticker (rciup.in inspired) */}
       <div className="bg-[#e6f2fb] border-b border-[#cbe2f5]/80 text-xs sm:text-sm overflow-hidden">
-        <div className=" px-4 sm:px-6 lg:px-2 flex items-center h-10 gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center h-10 gap-3">
           <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-brand-gradient text-white text-[11px] font-bold uppercase tracking-wider shrink-0">
             <Bell className="w-3 h-3" />
             Latest News
@@ -209,15 +209,15 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#11284d]/92 via-[#11284d]/72 to-[#11284d]/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#11284d]/65 via-transparent to-transparent" />
 
-        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-            <div className="max-w-5xl space-y-5 sm:space-y-6 animate-fade-up">
+            <div className="max-w-4xl space-y-5 sm:space-y-6 animate-fade-up">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-[#c8a762]/45 text-xs font-semibold text-sky-100">
                 <span className="w-2 h-2 rounded-full bg-[#c8a762] animate-pulse" />
                 <span>Admissions Open • New Batches Starting Soon</span>
               </div>
 
-              <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.45rem] xl:text-[3.2rem] font-extrabold text-white tracking-tight leading-[1.12] xl:whitespace-nowrap">
+              <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.6rem] xl:text-[3.1rem] font-extrabold text-white tracking-tight leading-[1.12]">
                 Career-Ready{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4fc3f7] via-[#7dd3fc] to-[#e2c275]">
                   Computer &amp; IT
@@ -225,8 +225,8 @@ export default function HomePage() {
                 Education
               </h1>
 
-              <p className="text-sm sm:text-base xl:text-lg text-slate-100/90 leading-relaxed max-w-4xl 2xl:whitespace-nowrap">
-                1-Year ADCA &amp; PGDCA diplomas and NIELIT CCC digital literacy with 100% practical training.
+              <p className="text-sm sm:text-base xl:text-lg text-slate-100/90 leading-relaxed max-w-3xl">
+                Job-ready Diplomas (ADCA, PGDCA, DHM, Office – MS IT), NIELIT CCC, Tally GST &amp; Typing with 1:1 lab training.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
@@ -263,7 +263,7 @@ export default function HomePage() {
 
       {/* Stats Strip */}
       <section className="bg-[#11284d] text-white border-y border-[#b29556]/30">
-        <div className="w-full mx-auto px-4 sm:px-6 lg:px-8 py-9">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {INSTITUTE_INFO.stats.map((stat) => (
               <div key={stat.label} className="border-l-2 border-[#c8a762]/70 pl-4">
@@ -280,7 +280,7 @@ export default function HomePage() {
 
       {/* Complete 8-Tile Student Zone Launchpad (rciup.in inspired) */}
       <section className="py-12 bg-gradient-to-b from-[#f3f8fd] to-white border-b border-[#cbe2f5]/80">
-        <div className=" px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div className="min-w-0 flex-1">
@@ -301,7 +301,7 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
             {STUDENT_ZONE_SERVICES.map((item, idx) => {
               const Icon = item.icon;
               return (
@@ -347,7 +347,7 @@ export default function HomePage() {
 
       {/* Welcome, Director Message & Affiliations (rciup.in inspired) */}
       <section className="py-10 bg-white">
-        <div className=" px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-7 gap-8 items-stretch">
             {/* Left Side (4/7 of 7xl) — One-column affiliations grid */}
             <div className="lg:col-span-4 h-full flex flex-col justify-between space-y-6 rounded-3xl bg-white border border-[#cbe2f5] p-6 sm:p-8 shadow-sm">
@@ -385,7 +385,7 @@ export default function HomePage() {
 
             {/* Right Side (3/7 of 7xl) — Larger Director image scaling to match left column */}
             <div className="lg:col-span-3 h-full bg-[#f3f8fd] rounded-3xl p-3 sm:p-4 border border-[#cbe2f5] shadow-sm flex flex-col items-center justify-between text-center gap-5">
-              <div className="w-full max-w-[280px] flex-1 min-h-[200px] sm:min-h-[300px] rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white mx-auto">
+              <div className="w-full max-w-[260px] sm:max-w-[280px] flex-1 min-h-[240px] sm:min-h-[280px] lg:min-h-[300px] rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white mx-auto">
                 <img
                   src="/images/faculty-director.jpg"
                   alt="Mr. Parmod Yadav — Director"
@@ -434,7 +434,7 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
+          <div className="mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7 items-stretch">
             {visibleCourses.map((course) => (
               <CourseCard key={course.id} course={course} onInspect={setSelectedCourse} />
             ))}
@@ -454,7 +454,7 @@ export default function HomePage() {
 
       {/* Photo & Video Gallery Preview (rciup.in inspired) */}
       <section className="py-9 bg-white">
-        <div className=" px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="min-w-0 flex-1">
               <SectionHeading
@@ -622,26 +622,26 @@ export default function HomePage() {
       </section>
 
       {/* 5 Simple Steps Section */}
-      <section className="py-16 lg:py-20 bg-[#f3f8fd] border-t border-b border-[#cbe2f5]/70">
-        <div className=" px-4 sm:px-6 lg:px-8">
+      <section className="py-14 sm:py-16 lg:py-20 bg-[#f3f8fd] border-t border-b border-[#cbe2f5]/70">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#11284d] tracking-tight leading-tight">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#11284d] tracking-tight leading-tight">
               Start Your Learning Journey
               <span className="block text-[#0e79b8] mt-1">In 5 Simple Steps</span>
             </h2>
             <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
               Joining SRL Computer Institute at Karamaha-Dhani, Maharajaganj is simple and transparent.
-              Follow these five steps to enroll in ADCA, PGDCA, or NIELIT CCC and build practical
+              Follow these five steps to enroll in Diploma, NIELIT CCC, or Certificate batches and build practical
               career-ready computer skills.
             </p>
           </div>
 
-          <div className="relative mt-14">
+          <div className="relative mt-12 sm:mt-14">
             <div
               className="hidden lg:block absolute top-14 left-10 right-10 h-0.5 bg-[#cbe2f5]"
               aria-hidden="true"
             />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-5 xl:gap-6 items-stretch">
               {[
                 {
                   number: '1',
@@ -711,24 +711,24 @@ export default function HomePage() {
               <span className="inline-block px-3 py-1 rounded-full bg-white/15 text-sky-100 text-xs font-semibold uppercase tracking-wider mb-3">
                 Ready to Start Learning?
               </span>
-              <h2 className="font-display text-xl sm:text-2xl xl:text-3xl font-bold leading-tight 2xl:whitespace-nowrap">
+              <h2 className="font-display text-xl sm:text-2xl xl:text-3xl font-bold leading-tight">
                 Reserve Your Seat for the Upcoming Session Today
               </h2>
-              <p className="mt-2.5 text-sm sm:text-base text-sky-50/90 2xl:whitespace-nowrap">
+              <p className="mt-2.5 text-sm sm:text-base text-sky-50/90">
                 Complete your online admission in 2 minutes or speak with our academic counselors.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
+            <div className="flex flex-row items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
               <Link
                 to="/admission"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#11284d] hover:bg-[#f3f8fd] font-bold text-sm shadow-md transition-colors"
+                className="flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-white text-[#11284d] hover:bg-[#f3f8fd] font-bold text-xs sm:text-sm shadow-md transition-colors whitespace-nowrap"
               >
                 <span>Apply Online Now</span>
-                <ArrowRight className="w-4 h-4 text-[#0e79b8]" />
+                <ArrowRight className="w-4 h-4 text-[#0e79b8] shrink-0" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm transition-colors"
+                className="flex-1 lg:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
               >
                 <span>Talk to Counselor</span>
               </Link>

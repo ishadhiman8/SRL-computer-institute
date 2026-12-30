@@ -155,10 +155,10 @@ export default function NielitCoursesPage() {
 
           {/* Complete Detailed Information for Both Courses */}
           <div className="space-y-1.5">
-            <h2 className="font-display font-bold text-2xl text-[#11284d] xl:whitespace-nowrap">
+            <h2 className="font-display font-bold text-2xl text-[#11284d]">
               Detailed Syllabus: NIELIT CCC
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 xl:whitespace-nowrap">
+            <p className="text-xs sm:text-sm text-slate-600">
               Official MeitY NIELIT CCC units, LibreOffice practice, digital finance, and govt jobs.
             </p>
           </div>

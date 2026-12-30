@@ -15,7 +15,7 @@ import PageHeader from '../components/PageHeader';
 import CourseCard from '../components/CourseCard';
 import CourseModal from '../components/CourseModal';
 
-const COURSES_PER_PAGE = 12;
+const COURSES_PER_PAGE = 36;
 
 export default function CoursesPage({ streamSlug = null }) {
   const [searchParams] = useSearchParams();
@@ -83,11 +83,11 @@ export default function CoursesPage({ streamSlug = null }) {
     <div>
       <PageHeader
         badge={activeStream ? activeStream.badge : 'Courses We Provide'}
-        title={activeStream ? activeStream.title : 'ADCA, PGDCA, CCC & Skill Courses'}
+        title={activeStream ? activeStream.title : 'All Computer, Diploma & Coaching Courses'}
         subtitle={
           activeStream
             ? activeStream.subtitle
-            : 'Career diplomas, NIELIT CCC, Tally GST, Office Automation, Hardware & Bilingual Typing programs.'
+            : '31 practical tracks spanning ADCA, PGDCA, DCA, NIELIT CCC, Tally, Hardware, Web, DTP, Typing & Academic Coaching.'
         }
         breadcrumb={activeStream ? activeStream.breadcrumb : 'Courses'}
       />
@@ -161,7 +161,7 @@ export default function CoursesPage({ streamSlug = null }) {
 
           {/* Course Summary Cards */}
           {visibleCourses.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7 items-stretch">
               {visibleCourses.map((course) => (
                 <CourseCard key={course.id} course={course} onInspect={setSelectedCourse} />
               ))}
@@ -194,10 +194,10 @@ export default function CoursesPage({ streamSlug = null }) {
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e6f2fb] border border-[#cbe2f5] text-[#0e79b8] text-[11px] font-bold uppercase tracking-widest">
                   Complete Course Information
                 </span>
-                <h2 className="font-display font-bold text-xl sm:text-2xl text-[#11284d] xl:whitespace-nowrap">
+                <h2 className="font-display font-bold text-xl sm:text-2xl text-[#11284d]">
                   Detailed Curriculum for All {activeStream.label}
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-600 xl:whitespace-nowrap">
+                <p className="text-xs sm:text-sm text-slate-600">
                   Review full modules, duration, eligibility, and career roles across every program in this stream.
                 </p>
               </div>

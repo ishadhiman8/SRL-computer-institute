@@ -131,15 +131,15 @@ export default function DirectorMessagePage() {
 
       {/* Academic Philosophy & Leadership Commitments */}
       <section className="py-12 bg-[#f3f8fd] border-t border-[#cbe2f5]">
-        <div className=" px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e6f2fb] border border-[#cbe2f5] text-[#0e79b8] text-[11px] font-bold uppercase tracking-widest">
               Academic Commitment
             </span>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#11284d] xl:whitespace-nowrap">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#11284d]">
               Core Principles Guiding Every Classroom
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 xl:whitespace-nowrap">
+            <p className="text-xs sm:text-sm text-slate-600">
               Structured mentorship, disciplined lab practice, and career readiness for regional learners.
             </p>
           </div>

@@ -168,11 +168,11 @@ export default function FacultyPage() {
             subtitle="Dedicated desktop systems, guided notes, and supportive exam practice."
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
             {LEARNING_SPACES.map((space) => (
               <div
                 key={space.title}
-                className="h-full bg-white rounded-2xl border border-[#cbe2f5] overflow-hidden shadow-xs flex flex-col"
+                className="h-full min-w-0 bg-white rounded-2xl border border-[#cbe2f5] overflow-hidden shadow-xs flex flex-col"
               >
                 <div className="relative aspect-[16/10] bg-[#e6f2fb] overflow-hidden">
                   <img
@@ -181,13 +181,15 @@ export default function FacultyPage() {
                     className="w-full h-full object-cover object-[50%_20%]"
                     loading="lazy"
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#11284d]/90 text-[#c8a762] text-[11px] font-bold">
+                  <span className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-[#11284d]/90 text-[#c8a762] text-[10px] sm:text-[11px] font-bold">
                     {space.badge}
                   </span>
                 </div>
-                <div className="p-5 flex-1 flex flex-col">
-                  <h3 className="font-display font-bold text-base text-[#11284d]">{space.title}</h3>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed flex-1">
+                <div className="p-3 sm:p-5 flex-1 flex flex-col">
+                  <h3 className="font-display font-bold text-xs sm:text-base text-[#11284d] leading-snug">
+                    {space.title}
+                  </h3>
+                  <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-sm text-slate-600 leading-relaxed flex-1">
                     {space.description}
                   </p>
                 </div>

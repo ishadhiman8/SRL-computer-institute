@@ -30,7 +30,7 @@ export default function ProspectusPage() {
       />
 
       <section className="py-12 sm:py-16 bg-white">
-        <div className=" px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-stretch">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-7 h-full bg-[#f3f8fd] rounded-3xl p-6 sm:p-8 border border-[#cbe2f5] flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -67,23 +67,23 @@ export default function ProspectusPage() {
               </ul>
             </div>
 
-            <div className="pt-4 border-t border-[#cbe2f5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-3">
+            <div className="pt-4 border-t border-[#cbe2f5] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3 w-full xl:w-auto">
                 <Link
                   to="/courses"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold transition-opacity"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2.5 rounded-xl bg-brand-gradient hover:opacity-95 text-white text-xs sm:text-sm font-bold transition-opacity whitespace-nowrap"
                 >
                   <span>Explore Courses</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
                 <Link
                   to="/admission"
-                  className="px-5 py-2.5 rounded-xl bg-white border border-[#cbe2f5] text-[#11284d] text-xs sm:text-sm font-semibold hover:bg-[#e6f2fb] transition-colors"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center px-3.5 sm:px-5 py-2.5 rounded-xl bg-white border border-[#cbe2f5] text-[#11284d] text-xs sm:text-sm font-semibold hover:bg-[#e6f2fb] transition-colors whitespace-nowrap"
                 >
                   Online Admission
                 </Link>
               </div>
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-slate-500 whitespace-nowrap">
                 ISO 9001:2015 Certified Standards
               </span>
             </div>
@@ -120,15 +120,15 @@ export default function ProspectusPage() {
 
       {/* Program Streams & Assessment System */}
       <section className="py-10 bg-[#f3f8fd] border-t border-[#cbe2f5]">
-        <div className=" px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e6f2fb] border border-[#cbe2f5] text-[#0e79b8] text-[11px] font-bold uppercase tracking-widest">
               Academic Blueprint
             </span>
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#11284d] xl:whitespace-nowrap">
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#11284d]">
               Program Streams &amp; Evaluation Pattern
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 2xl:whitespace-nowrap">
+            <p className="text-xs sm:text-sm text-slate-600">
               Approved training categories, eligibility tracks, and practical examination structure.
             </p>
           </div>

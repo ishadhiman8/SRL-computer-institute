@@ -16,20 +16,22 @@ export default function AccreditationsPage() {
 
       <section className="py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
             {INSTITUTE_INFO.accreditations.map((acc) => (
               <div
                 key={acc.title}
-                className="p-6 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5] shadow-xs"
+                className="h-full min-w-0 p-3.5 sm:p-6 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5] shadow-xs"
               >
-                <div className="w-10 h-10 rounded-xl bg-white text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center mb-4">
-                  <ShieldCheck className="w-5 h-5" />
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center mb-3 sm:mb-4">
+                  <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div className="font-mono text-[11px] font-semibold text-[#149bd7] uppercase mb-1">
+                <div className="font-mono text-[10px] sm:text-[11px] font-semibold text-[#149bd7] uppercase mb-1 break-words">
                   {acc.code}
                 </div>
-                <h2 className="font-display font-bold text-base text-[#11284d]">{acc.title}</h2>
-                <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <h2 className="font-display font-bold text-xs sm:text-base text-[#11284d] leading-snug">
+                  {acc.title}
+                </h2>
+                <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-sm text-slate-600 leading-relaxed">
                   {acc.description}
                 </p>
               </div>
@@ -58,7 +60,7 @@ export default function AccreditationsPage() {
               </Link>
             </div>
 
-            <div className="lg:col-span-6 grid sm:grid-cols-2 gap-4">
+            <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
               {[
                 { icon: Monitor, title: '120+ Modern PCs', desc: '1:1 student workstation access' },
                 { icon: Wifi, title: 'Fiber Leased Line', desc: 'Dual-ISP high-speed internet' },
@@ -67,10 +69,10 @@ export default function AccreditationsPage() {
               ].map((infra) => {
                 const Icon = infra.icon;
                 return (
-                  <div key={infra.title} className="p-4 rounded-2xl bg-white/5 border border-[#b29556]/30">
-                    <Icon className="w-5 h-5 text-[#c8a762] mb-2" />
-                    <div className="font-semibold text-sm text-white">{infra.title}</div>
-                    <div className="text-xs text-slate-300 mt-1">{infra.desc}</div>
+                  <div key={infra.title} className="min-w-0 p-3.5 sm:p-4 rounded-2xl bg-white/5 border border-[#b29556]/30">
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#c8a762] mb-2" />
+                    <div className="font-semibold text-xs sm:text-sm text-white leading-snug">{infra.title}</div>
+                    <div className="text-[11px] sm:text-xs text-slate-300 mt-1">{infra.desc}</div>
                   </div>
                 );
               })}

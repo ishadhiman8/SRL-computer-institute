@@ -100,46 +100,46 @@ export default function GalleryPage() {
           </div>
 
           {viewParam === 'photos' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 items-stretch">
               {filtered.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="group text-left bg-white rounded-2xl border border-[#cbe2f5] overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#11284d]/5 transition-all cursor-pointer flex flex-col"
+                  className="group h-full min-w-0 w-full text-left bg-white rounded-2xl border border-[#cbe2f5] overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#11284d]/5 transition-all cursor-pointer flex flex-col"
                 >
                   <div
-                    className={`relative h-60 w-full overflow-hidden ${item.contain ? 'bg-white' : 'bg-[#f3f8fd]'
+                    className={`relative h-32 sm:h-52 lg:h-60 w-full overflow-hidden ${item.contain ? 'bg-white' : 'bg-[#f3f8fd]'
                       }`}
                   >
                     <img
                       src={item.image}
                       alt={item.title}
                       className={`w-full h-full ${item.contain
-                        ? 'object-contain p-4'
+                        ? 'object-contain p-2 sm:p-4'
                         : 'object-cover object-[50%_20%] group-hover:scale-105'
                         } transition-transform duration-500`}
                       loading="lazy"
                     />
                     <div className="absolute inset-0 bg-[#11284d]/0 group-hover:bg-[#11284d]/35 transition-colors flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity p-3 rounded-full bg-white text-[#11284d] shadow-lg">
-                        <Expand className="w-5 h-5" />
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity p-2 sm:p-3 rounded-full bg-white text-[#11284d] shadow-lg">
+                        <Expand className="w-4 h-4 sm:w-5 sm:h-5" />
                       </span>
                     </div>
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 text-[#11284d] text-[11px] font-bold">
+                    <span className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-white/95 text-[#11284d] text-[10px] sm:text-[11px] font-bold">
                       {item.category}
                     </span>
                   </div>
 
-                  <div className="p-5 flex-1">
-                    <div className="inline-flex items-center gap-1 text-xs font-medium text-[#0e79b8] mb-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#149bd7]" />
-                      <span>{item.location}</span>
+                  <div className="p-3 sm:p-5 flex-1">
+                    <div className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-medium text-[#0e79b8] mb-1">
+                      <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#149bd7] shrink-0" />
+                      <span className="truncate">{item.location}</span>
                     </div>
-                    <h2 className="font-display font-bold text-base text-[#11284d] group-hover:text-[#0e79b8] transition-colors">
+                    <h2 className="font-display font-bold text-xs sm:text-base text-[#11284d] group-hover:text-[#0e79b8] transition-colors leading-snug line-clamp-2">
                       {item.title}
                     </h2>
-                    <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-sm text-slate-600 leading-relaxed line-clamp-2 sm:line-clamp-none">
                       {item.description}
                     </p>
                   </div>
@@ -147,7 +147,7 @@ export default function GalleryPage() {
               ))}
             </div>
           ) : (
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {CAMPUS_VIDEOS.map((vid) => (
                 <div
                   key={vid.id}

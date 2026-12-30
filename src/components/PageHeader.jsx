@@ -28,11 +28,11 @@ export default function PageHeader({ badge, title, subtitle, breadcrumb }) {
               {badge}
             </span>
           )}
-          <h1 className="text-2xl sm:text-3xl lg:text-[2rem] xl:text-[2.35rem] font-extrabold text-[#11284d] tracking-tight leading-tight 2xl:whitespace-nowrap">
+          <h1 className="text-2xl sm:text-3xl lg:text-[2rem] xl:text-[2.35rem] font-extrabold text-[#11284d] tracking-tight leading-tight max-w-4xl">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-3.5 text-sm sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-6xl mx-auto 2xl:whitespace-nowrap">
+            <p className="mt-3.5 text-sm sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-4xl mx-auto">
               {subtitle}
             </p>
           )}

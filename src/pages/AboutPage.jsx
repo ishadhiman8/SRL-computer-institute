@@ -50,9 +50,9 @@ const ACHIEVEMENT_METRICS = [
   },
   {
     icon: GraduationCap,
-    value: '3 Flagship',
+    value: '31 Tracks',
     title: 'Career Courses',
-    desc: 'Industry-focused practical training across ADCA, PGDCA, and NIELIT CCC programs.',
+    desc: 'Practical coaching across Diplomas, NIELIT CCC, Tally, Hardware, Web, Typing & Coaching.',
   },
   {
     icon: Laptop,
@@ -63,8 +63,8 @@ const ACHIEVEMENT_METRICS = [
   {
     icon: Trophy,
     value: '100%',
-    title: 'Verifiable Certificates',
-    desc: 'Online verifiable diplomas and transparent Student Zone academic records.',
+    title: 'Verified Diplomas',
+    desc: 'Online verifiable certificates and transparent Student Zone academic records.',
   },
 ];
 
@@ -195,7 +195,7 @@ export default function AboutPage() {
 
       {/* Institute Highlights Strip */}
       <section className="bg-[#11284d] text-white border-y border-[#b29556]/30">
-        <div className=" px-4 sm:px-6 lg:px-8 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {INSTITUTE_INFO.stats.map((stat) => (
               <div key={stat.label} className="border-l-2 border-[#c8a762]/70 pl-4">
@@ -212,7 +212,7 @@ export default function AboutPage() {
 
       {/* Why Students Choose SRL */}
       <section className="py-14 bg-white border-b border-[#cbe2f5]">
-        <div className=" px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeading
             align="center"
             badge="Core Strengths"
@@ -220,19 +220,21 @@ export default function AboutPage() {
             subtitle="Structured teaching, individual computer systems, and honest academic guidance."
           />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
             {WHY_CHOOSE_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="p-5 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5] space-y-2.5"
+                  className="p-3.5 sm:p-5 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5] space-y-2"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-white text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white text-[#0e79b8] border border-[#cbe2f5] flex items-center justify-center">
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <h3 className="font-display font-bold text-base text-[#11284d]">{item.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                  <h3 className="font-display font-bold text-sm sm:text-base text-[#11284d] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-[11px] sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
                 </div>
               );
             })}
@@ -242,7 +244,7 @@ export default function AboutPage() {
 
       {/* Our Achievements Section */}
       <section className="py-16 bg-gradient-to-b from-white via-[#f3f8fd]/55 to-white border-b border-[#cbe2f5]">
-        <div className=" px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto space-y-3 mb-12">
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] text-xs font-semibold tracking-wide">
               Our Achievements
@@ -261,24 +263,24 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 items-stretch">
             {ACHIEVEMENT_METRICS.map((item) => {
               const MetricIcon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="h-full rounded-2xl bg-white border border-[#cbe2f5] p-6 text-center shadow-md shadow-[#11284d]/5 hover:shadow-xl hover:border-[#0e79b8] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center"
+                  className="h-full rounded-2xl bg-white border border-[#cbe2f5] p-4 sm:p-6 text-center shadow-md shadow-[#11284d]/5 hover:shadow-xl hover:border-[#0e79b8] hover:-translate-y-1 transition-all duration-300 flex flex-col items-center"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-brand-gradient text-white flex items-center justify-center shadow-sm mb-5">
-                    <MetricIcon className="w-5 h-5" />
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-brand-gradient text-white flex items-center justify-center shadow-sm mb-3 sm:mb-5">
+                    <MetricIcon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#0e79b8] tracking-tight">
+                  <div className="font-display text-xl sm:text-3xl font-extrabold text-[#0e79b8] tracking-tight">
                     {item.value}
                   </div>
-                  <h3 className="mt-1.5 font-display font-bold text-base sm:text-lg text-[#11284d]">
+                  <h3 className="mt-1 font-display font-bold text-[13px] sm:text-lg text-[#11284d] leading-snug whitespace-nowrap">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="mt-2 text-[11px] sm:text-sm text-slate-600 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -290,7 +292,7 @@ export default function AboutPage() {
 
       {/* Accreditations & Campus Infrastructure */}
       <section className="py-14 bg-[#f3f8fd]">
-        <div className=" px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeading
             align="center"
             badge="Standards & Infrastructure"
@@ -298,24 +300,24 @@ export default function AboutPage() {
             subtitle="Quality-assured academic governance paired with dedicated practical computer wings."
           />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
             {INSTITUTE_INFO.accreditations.map((item) => (
               <div
                 key={item.title}
-                className="bg-white rounded-2xl p-5 border border-[#cbe2f5] shadow-xs space-y-2"
+                className="bg-white rounded-2xl p-3.5 sm:p-5 border border-[#cbe2f5] shadow-xs space-y-2"
               >
-                <span className="inline-block px-2.5 py-1 rounded-lg bg-[#e6f2fb] text-[#0e79b8] font-mono font-bold text-[11px]">
+                <span className="inline-block px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-[#e6f2fb] text-[#0e79b8] font-mono font-bold text-[10px] sm:text-[11px] break-words">
                   {item.code}
                 </span>
-                <h3 className="font-display font-bold text-sm sm:text-base text-[#11284d]">
+                <h3 className="font-display font-bold text-xs sm:text-base text-[#11284d] leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{item.description}</p>
+                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">{item.description}</p>
               </div>
             ))}
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
             {[
               {
                 title: '120+ PC Lab Workstations',
@@ -336,13 +338,15 @@ export default function AboutPage() {
             ].map((facility) => (
               <div
                 key={facility.title}
-                className="rounded-2xl p-5 bg-white border border-[#cbe2f5] space-y-1.5"
+                className="rounded-2xl p-3.5 sm:p-5 bg-white border border-[#cbe2f5] space-y-1.5"
               >
-                <div className="flex items-center gap-2 text-[#0e79b8]">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <h3 className="font-display font-bold text-sm text-[#11284d]">{facility.title}</h3>
+                <div className="flex items-start gap-1.5 sm:gap-2 text-[#0e79b8]">
+                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 mt-0.5" />
+                  <h3 className="font-display font-bold text-xs sm:text-sm text-[#11284d] leading-snug">
+                    {facility.title}
+                  </h3>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">{facility.text}</p>
+                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">{facility.text}</p>
               </div>
             ))}
           </div>
@@ -351,7 +355,7 @@ export default function AboutPage() {
 
       {/* Growth Milestones & Campus Visit Bar */}
       <section className="py-10 bg-[#11284d] text-white">
-        <div className="px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeading
             align="center"
             light
@@ -360,17 +364,19 @@ export default function AboutPage() {
             subtitle="Continuous modernization across classrooms, CBT exam wings, and software labs."
           />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
             {INSTITUTE_INFO.milestones.map((m) => (
               <div
                 key={m.phase}
-                className="p-5 rounded-2xl bg-white/5 border border-[#b29556]/30 space-y-2"
+                className="p-3.5 sm:p-5 rounded-2xl bg-white/5 border border-[#b29556]/30 space-y-2"
               >
-                <span className="inline-block px-2.5 py-1 rounded-lg bg-brand-gradient text-white font-mono font-bold text-xs">
+                <span className="inline-block px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg bg-brand-gradient text-white font-mono font-bold text-[10px] sm:text-xs">
                   Phase {m.phase}
                 </span>
-                <h3 className="font-display font-bold text-base text-white">{m.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{m.description}</p>
+                <h3 className="font-display font-bold text-xs sm:text-base text-white leading-snug">
+                  {m.title}
+                </h3>
+                <p className="text-[11px] sm:text-sm text-slate-300 leading-relaxed">{m.description}</p>
               </div>
             ))}
           </div>

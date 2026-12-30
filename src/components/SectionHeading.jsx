@@ -17,7 +17,7 @@ export default function SectionHeading({
 
   const subtitleClass = compact
     ? 'mt-3 text-sm leading-relaxed max-w-full'
-    : 'mt-3 text-sm sm:text-base leading-relaxed max-w-5xl 2xl:whitespace-nowrap';
+    : 'mt-3 text-sm sm:text-base leading-relaxed max-w-4xl';
 
   return (
     <div className={`flex flex-col ${alignment}`}>
@@ -35,8 +35,6 @@ export default function SectionHeading({
       )}
       <h2
         className={`${titleSize} font-bold tracking-tight leading-tight ${
-          compact ? '2xl:whitespace-nowrap' : 'xl:whitespace-nowrap'
-        } ${
           light ? 'text-white' : 'text-[#11284d]'
         }`}
       >

@@ -40,8 +40,8 @@ export default function CourseDetailPage() {
       {/* Course Overview Hero Card */}
       <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid lg:grid-cols-12 gap-8 items-stretch bg-[#f3f8fd] border border-[#cbe2f5] rounded-3xl p-6 sm:p-8">
-            <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 items-stretch bg-[#f3f8fd] border border-[#cbe2f5] rounded-3xl p-4 sm:p-8">
+            <div className="lg:col-span-5 min-w-0 flex flex-col justify-between gap-4">
               <div className="aspect-[16/9] rounded-2xl overflow-hidden border border-[#cbe2f5] bg-white shadow-xs">
                 <img
                   src={course.image}
@@ -70,7 +70,7 @@ export default function CourseDetailPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-7 min-w-0 flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#cbe2f5] text-[#0e79b8] text-[11px] font-bold uppercase tracking-wider">
                   <Clock className="w-3.5 h-3.5" />
@@ -261,9 +261,9 @@ export default function CourseDetailPage() {
           </div>
 
           {/* Explore Other Separate Courses */}
-          <div className="rounded-3xl bg-[#f3f8fd] border border-[#cbe2f5] p-6 sm:p-8 space-y-5">
+          <div className="rounded-3xl bg-[#f3f8fd] border border-[#cbe2f5] p-4 sm:p-8 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-display text-lg sm:text-xl font-bold text-[#11284d]">
                   Explore Other SRL Computer Courses
                 </h3>
@@ -280,18 +280,18 @@ export default function CourseDetailPage() {
               </Link>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {otherCourses.map((other) => (
                 <Link
                   key={other.id}
                   to={`/courses/${other.id}`}
-                  className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#cbe2f5] hover:border-[#0e79b8] hover:shadow-sm transition-all group"
+                  className="min-w-0 w-full overflow-hidden flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border border-[#cbe2f5] hover:border-[#0e79b8] hover:shadow-sm transition-all group"
                 >
-                  <div className="min-w-0">
-                    <span className="font-mono text-[11px] font-bold text-[#0e79b8]">
+                  <div className="min-w-0 flex-1">
+                    <span className="font-mono text-[11px] font-bold text-[#0e79b8] block truncate">
                       {other.code} • {other.duration}
                     </span>
-                    <h4 className="font-display font-bold text-sm sm:text-base text-[#11284d] group-hover:text-[#0e79b8] truncate">
+                    <h4 className="font-display font-bold text-sm sm:text-base text-[#11284d] group-hover:text-[#0e79b8] leading-snug line-clamp-2 break-words">
                       {other.title}
                     </h4>
                   </div>
