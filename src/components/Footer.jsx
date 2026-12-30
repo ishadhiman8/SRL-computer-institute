@@ -13,9 +13,9 @@ export default function Footer() {
   return (
     <footer className="bg-[#11284d] text-slate-200 border-t-2 border-[#b29556]/60">
       <div className="px-4 sm:px-6 lg:px-8 pt-12 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch">
           {/* Brand Column with Official SRL Logo */}
-          <div className="lg:col-span-4 h-full flex flex-col justify-between gap-5">
+          <div className="col-span-2 lg:col-span-4 h-full flex flex-col justify-between gap-5">
             <div className="space-y-4">
               <Link to="/" className="inline-flex items-center gap-3">
                 <div className="bg-white rounded-xl px-2.5 py-2 shadow-sm shrink-0">
@@ -53,9 +53,11 @@ export default function Footer() {
           </div>
 
           {/* Institute Links */}
-          <div className="lg:col-span-2 h-full flex flex-col">
-            <h3 className="font-display font-semibold text-white text-base mb-4">Institute</h3>
-            <ul className="flex-1 flex flex-col justify-between gap-2.5 text-sm">
+          <div className="col-span-1 lg:col-span-2 h-full flex flex-col min-w-0">
+            <h3 className="font-display font-semibold text-white text-sm sm:text-base mb-3 sm:mb-4">
+              Institute
+            </h3>
+            <ul className="flex-1 flex flex-col justify-between gap-2 sm:gap-2.5 text-xs sm:text-sm">
               {[
                 { label: 'Home', to: '/' },
                 { label: 'About Us', to: '/about' },
@@ -78,9 +80,11 @@ export default function Footer() {
           </div>
 
           {/* Admission & Student Portal */}
-          <div className="lg:col-span-3 h-full flex flex-col">
-            <h3 className="font-display font-semibold text-white text-base mb-4">Admission &amp; Portal</h3>
-            <ul className="flex-1 flex flex-col justify-between gap-2.5 text-sm">
+          <div className="col-span-1 lg:col-span-3 h-full flex flex-col min-w-0">
+            <h3 className="font-display font-semibold text-white text-sm sm:text-base mb-3 sm:mb-4">
+              Admission &amp; Portal
+            </h3>
+            <ul className="flex-1 flex flex-col justify-between gap-2 sm:gap-2.5 text-xs sm:text-sm">
               {[
                 { label: 'Admission Enquiry', to: '/admission' },
                 { label: 'Verify Registration', to: '/student-zone/verify-registration' },
@@ -104,7 +108,7 @@ export default function Footer() {
           </div>
 
           {/* Contact Info */}
-          <div className="lg:col-span-3 h-full flex flex-col">
+          <div className="col-span-2 lg:col-span-3 h-full flex flex-col min-w-0">
             <h3 className="font-display font-semibold text-white text-base mb-4">Campus Contact</h3>
             <ul className="flex-1 flex flex-col justify-between gap-3 text-sm text-slate-300">
               <li className="flex items-start gap-2.5">

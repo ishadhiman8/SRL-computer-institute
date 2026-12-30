@@ -55,7 +55,7 @@ export default function ApplyForJobPage() {
       />
 
       <section className="py-10 sm:py-14 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-stretch">
+        <div className=" px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-stretch">
           {/* Open Institute Roles & Contact */}
           <div className="lg:col-span-5 h-full flex flex-col justify-between gap-5">
             <div className="rounded-3xl bg-[#f3f8fd] border border-[#cbe2f5] p-6 space-y-4">

@@ -117,57 +117,80 @@ const STUDENT_ZONE_SERVICES = [
   },
 ];
 
-export default function HomePage() {
-  const [selectedCourse, setSelectedCourse] = useState(null);
-  const [testimonialIndex, setTestimonialIndex] = useState(0);
-  const [isTestimonialTransition, setIsTestimonialTransition] = useState(true);
-  const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
-
-  const totalTestimonials = TESTIMONIALS.length;
-  const extendedTestimonials = [...TESTIMONIALS, ...TESTIMONIALS.slice(0, 3)];
-  const activeTestimonial = testimonialIndex % totalTestimonials;
+/**
+ * Stepped auto-advancing carousel state with seamless wrap-around reset.
+ */
+function useSteppedCarousel(total, intervalMs = 3000) {
+  const [index, setIndex] = useState(0);
+  const [isTransition, setIsTransition] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (isTestimonialPaused) return undefined;
+    if (isPaused || total <= 1) return undefined;
     const timer = setInterval(() => {
-      setIsTestimonialTransition(true);
-      setTestimonialIndex((prev) => (prev >= totalTestimonials ? 1 : prev + 1));
-    }, 3000);
+      setIsTransition(true);
+      setIndex((prev) => (prev >= total ? 1 : prev + 1));
+    }, intervalMs);
     return () => clearInterval(timer);
-  }, [isTestimonialPaused, totalTestimonials]);
+  }, [isPaused, total, intervalMs]);
 
   useEffect(() => {
-    if (testimonialIndex !== totalTestimonials) return undefined;
+    if (index !== total) return undefined;
     const resetTimer = setTimeout(() => {
-      setIsTestimonialTransition(false);
-      setTestimonialIndex(0);
+      setIsTransition(false);
+      setIndex(0);
     }, 720);
     return () => clearTimeout(resetTimer);
-  }, [testimonialIndex, totalTestimonials]);
+  }, [index, total]);
 
   useEffect(() => {
-    if (isTestimonialTransition) return undefined;
+    if (isTransition) return undefined;
     let frame2 = 0;
     const frame1 = requestAnimationFrame(() => {
-      frame2 = requestAnimationFrame(() => setIsTestimonialTransition(true));
+      frame2 = requestAnimationFrame(() => setIsTransition(true));
     });
     return () => {
       cancelAnimationFrame(frame1);
       cancelAnimationFrame(frame2);
     };
-  }, [isTestimonialTransition]);
+  }, [isTransition]);
 
-  const handleNextTestimonial = () => {
-    setIsTestimonialTransition(true);
-    setTestimonialIndex((prev) => (prev >= totalTestimonials ? 1 : prev + 1));
+  const next = () => {
+    setIsTransition(true);
+    setIndex((prev) => (prev >= total ? 1 : prev + 1));
   };
 
-  const handlePrevTestimonial = () => {
-    setIsTestimonialTransition(true);
-    setTestimonialIndex((prev) => (prev <= 0 ? totalTestimonials - 1 : prev - 1));
+  const prev = () => {
+    setIsTransition(true);
+    setIndex((prevVal) => (prevVal <= 0 ? total - 1 : prevVal - 1));
   };
 
-  const visibleCourses = COURSES;
+  const goTo = (target) => {
+    setIsTransition(true);
+    setIndex(target);
+  };
+
+  return {
+    index,
+    activeIndex: total > 0 ? index % total : 0,
+    isTransition,
+    setIsPaused,
+    next,
+    prev,
+    goTo,
+  };
+}
+
+export default function HomePage() {
+  const [selectedCourse, setSelectedCourse] = useState(null);
+
+  const totalCourses = COURSES.length;
+  const extendedCourses = [...COURSES, ...COURSES.slice(0, 4)];
+  const courseSlider = useSteppedCarousel(totalCourses, 2500);
+
+  const totalTestimonials = TESTIMONIALS.length;
+  const extendedTestimonials = [...TESTIMONIALS, ...TESTIMONIALS.slice(0, 3)];
+  const testimonialSlider = useSteppedCarousel(totalTestimonials, 3000);
 
   const previewGallery = GALLERY_ITEMS.slice(0, 3);
 
@@ -175,7 +198,7 @@ export default function HomePage() {
     <div>
       {/* Latest News Marquee Ticker (rciup.in inspired) */}
       <div className="bg-[#e6f2fb] border-b border-[#cbe2f5]/80 text-xs sm:text-sm overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center h-10 gap-3">
+        <div className=" px-2 sm:px-4 lg:px-6 flex items-center h-10 gap-3">
           <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-brand-gradient text-white text-[11px] font-bold uppercase tracking-wider shrink-0">
             <Bell className="w-3 h-3" />
             Latest News
@@ -209,7 +232,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#11284d]/92 via-[#11284d]/72 to-[#11284d]/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#11284d]/65 via-transparent to-transparent" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
             <div className="max-w-4xl space-y-5 sm:space-y-6 animate-fade-up">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-[#c8a762]/45 text-xs font-semibold text-sky-100">
@@ -263,7 +286,7 @@ export default function HomePage() {
 
       {/* Stats Strip */}
       <section className="bg-[#11284d] text-white border-y border-[#b29556]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
+        <div className=" px-4 sm:px-6 lg:px-8 py-9">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {INSTITUTE_INFO.stats.map((stat) => (
               <div key={stat.label} className="border-l-2 border-[#c8a762]/70 pl-4">
@@ -280,7 +303,7 @@ export default function HomePage() {
 
       {/* Complete 8-Tile Student Zone Launchpad (rciup.in inspired) */}
       <section className="py-12 bg-gradient-to-b from-[#f3f8fd] to-white border-b border-[#cbe2f5]/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className=" px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
               <div className="min-w-0 flex-1">
@@ -365,16 +388,18 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 pt-2">
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3 pt-2">
                 {INSTITUTE_INFO.accreditations.map((acc) => (
                   <div
                     key={acc.title}
-                    className="p-4 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5] flex items-start gap-3"
+                    className="min-w-0 p-2.5 sm:p-4 rounded-2xl bg-[#f3f8fd] border border-[#cbe2f5] flex items-start gap-2 sm:gap-3"
                   >
-                    <ShieldCheck className="w-5 h-5 text-[#149bd7] shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-display font-bold text-sm text-[#11284d]">{acc.title}</div>
-                      <div className="font-mono text-[11px] text-[#0e79b8] font-semibold">
+                    <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-[#149bd7] shrink-0 mt-0.5" />
+                    <div className="min-w-0">
+                      <div className="font-display font-bold text-xs sm:text-sm text-[#11284d] leading-snug">
+                        {acc.title}
+                      </div>
+                      <div className="font-mono text-[10px] sm:text-[11px] text-[#0e79b8] font-semibold break-words mt-0.5">
                         {acc.code}
                       </div>
                     </div>
@@ -423,27 +448,78 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Course We Provide — Interactive Stream Filter */}
-      <section className="py-10 sm:py-14 bg-[#f3f8fd] border-y border-[#cbe2f5]/80">
+      {/* Courses We Provide — Auto-Sliding Compact Course Bar */}
+      <section
+        className="py-10 sm:py-14 bg-[#f3f8fd] border-y border-[#cbe2f5]/80 overflow-hidden"
+        onMouseEnter={() => courseSlider.setIsPaused(true)}
+        onMouseLeave={() => courseSlider.setIsPaused(false)}
+      >
         <div className=" px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               badge="Courses We Provide"
               title="Diploma, NIELIT, Tally & Skill Courses"
-              subtitle="Open any program card to view full syllabus modules, eligibility, and career roles."
+              subtitle="Explore all our career-focused courses with auto-slide preview, or open any card for full syllabus details."
             />
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7 items-stretch">
-            {visibleCourses.map((course) => (
-              <CourseCard key={course.id} course={course} onInspect={setSelectedCourse} />
-            ))}
+          <div className="mt-8 overflow-hidden py-2 -mx-1 px-1">
+            <div
+              className={`course-slider-track items-stretch ${
+                courseSlider.isTransition
+                  ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                  : 'transition-none'
+              }`}
+              style={{ '--slide-step': courseSlider.index }}
+            >
+              {extendedCourses.map((course, idx) => (
+                <div key={`${course.id}-${idx}`} className="course-slide-card">
+                  <CourseCard course={course} compact />
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+            <button
+              type="button"
+              onClick={courseSlider.prev}
+              aria-label="Previous course"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#cbe2f5] text-[#11284d] hover:bg-[#0e79b8] hover:text-white hover:border-[#0e79b8] shadow-xs flex items-center justify-center transition-all cursor-pointer shrink-0"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 max-w-[230px] sm:max-w-md lg:max-w-none">
+              {COURSES.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => courseSlider.goTo(idx)}
+                  aria-label={`View course ${idx + 1}: ${item.shortName || item.title}`}
+                  className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    courseSlider.activeIndex === idx
+                      ? 'w-5 sm:w-6 bg-[#0e79b8]'
+                      : 'w-1.5 sm:w-2 bg-[#cbe2f5] hover:bg-[#149bd7]'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={courseSlider.next}
+              aria-label="Next course"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#cbe2f5] text-[#11284d] hover:bg-[#0e79b8] hover:text-white hover:border-[#0e79b8] shadow-xs flex items-center justify-center transition-all cursor-pointer shrink-0"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="mt-7 text-center">
             <Link
               to="/courses"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white hover:bg-[#e6f2fb] text-[#11284d] border border-[#cbe2f5] font-semibold text-sm transition-colors shadow-xs"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl bg-white hover:bg-[#e6f2fb] text-[#11284d] border border-[#cbe2f5] font-semibold text-sm transition-colors shadow-xs"
             >
               <span>View All {COURSES.length} Programs & Detailed Syllabi</span>
               <ArrowRight className="w-4 h-4 text-[#0e79b8]" />
@@ -454,7 +530,7 @@ export default function HomePage() {
 
       {/* Photo & Video Gallery Preview (rciup.in inspired) */}
       <section className="py-9 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className=" px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="min-w-0 flex-1">
               <SectionHeading
@@ -509,11 +585,11 @@ export default function HomePage() {
       {/* Stepped Auto-Sliding Testimonials with Card Hover Color Animation */}
       <section
         className="relative py-12 sm:py-14 bg-gradient-to-b from-white via-[#f3f8fd] to-white border-t border-[#cbe2f5]/70 overflow-hidden"
-        onMouseEnter={() => setIsTestimonialPaused(true)}
-        onMouseLeave={() => setIsTestimonialPaused(false)}
+        onMouseEnter={() => testimonialSlider.setIsPaused(true)}
+        onMouseLeave={() => testimonialSlider.setIsPaused(false)}
       >
         <div className="relative z-10  px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto space-y-2.5 mb-8">
+          <div className="text-center  space-y-2.5 mb-8">
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white text-[#0e79b8] border border-[#cbe2f5] text-xs font-semibold tracking-wide uppercase shadow-xs">
               Testimonials
             </span>
@@ -528,14 +604,14 @@ export default function HomePage() {
 
           <div className="overflow-hidden py-2 -mx-1 px-1">
             <div
-              className={`testimonial-slider-track items-stretch ${isTestimonialTransition
+              className={`testimonial-slider-track items-stretch ${testimonialSlider.isTransition
                 ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]'
                 : 'transition-none'
                 }`}
-              style={{ '--slide-step': testimonialIndex }}
+              style={{ '--slide-step': testimonialSlider.index }}
             >
               {extendedTestimonials.map((t, index) => {
-                const isLeadCard = index % totalTestimonials === activeTestimonial;
+                const isLeadCard = index % totalTestimonials === testimonialSlider.activeIndex;
                 return (
                   <article
                     key={`${t.id}-${index}`}
@@ -584,7 +660,7 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <button
               type="button"
-              onClick={handlePrevTestimonial}
+              onClick={testimonialSlider.prev}
               aria-label="Previous testimonial"
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#cbe2f5] text-[#11284d] hover:bg-[#0e79b8] hover:text-white hover:border-[#0e79b8] shadow-xs flex items-center justify-center transition-all"
             >
@@ -596,12 +672,9 @@ export default function HomePage() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => {
-                    setIsTestimonialTransition(true);
-                    setTestimonialIndex(idx);
-                  }}
+                  onClick={() => testimonialSlider.goTo(idx)}
                   aria-label={`View testimonial ${idx + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${activeTestimonial === idx
+                  className={`h-2 rounded-full transition-all duration-300 ${testimonialSlider.activeIndex === idx
                     ? 'w-7 bg-[#0e79b8]'
                     : 'w-2 bg-[#cbe2f5] hover:bg-[#149bd7]'
                     }`}
@@ -611,7 +684,7 @@ export default function HomePage() {
 
             <button
               type="button"
-              onClick={handleNextTestimonial}
+              onClick={testimonialSlider.next}
               aria-label="Next testimonial"
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#cbe2f5] text-[#11284d] hover:bg-[#0e79b8] hover:text-white hover:border-[#0e79b8] shadow-xs flex items-center justify-center transition-all"
             >
@@ -622,8 +695,8 @@ export default function HomePage() {
       </section>
 
       {/* 5 Simple Steps Section */}
-      <section className="py-14 sm:py-16 lg:py-20 bg-[#f3f8fd] border-t border-b border-[#cbe2f5]/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-4 sm:py-8 lg:py-10 bg-[#f3f8fd] border-t border-b border-[#cbe2f5]/70">
+        <div className=" px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#11284d] tracking-tight leading-tight">
               Start Your Learning Journey

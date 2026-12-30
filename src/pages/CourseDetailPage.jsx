@@ -173,17 +173,21 @@ export default function CourseDetailPage() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 items-stretch">
             {details.highlights.map((item) => (
               <div
                 key={item.title}
-                className="bg-white rounded-2xl p-5 border border-[#cbe2f5] shadow-xs space-y-2"
+                className="min-w-0 bg-white rounded-2xl p-3.5 sm:p-5 border border-[#cbe2f5] shadow-xs space-y-2"
               >
-                <div className="w-9 h-9 rounded-xl bg-[#e6f2fb] text-[#0e79b8] flex items-center justify-center">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#e6f2fb] text-[#0e79b8] flex items-center justify-center">
                   <Award className="w-4 h-4" />
                 </div>
-                <h3 className="font-display font-bold text-base text-[#11284d]">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">{item.detail}</p>
+                <h3 className="font-display font-bold text-xs sm:text-base text-[#11284d] leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-[11px] sm:text-sm text-slate-600 leading-relaxed text-justify">
+                  {item.detail}
+                </p>
               </div>
             ))}
           </div>

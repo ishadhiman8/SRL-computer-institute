@@ -12,6 +12,7 @@ import {
   Home,
   Info,
   BookOpen,
+  Building2,
   Users,
   GraduationCap,
   HelpCircle,
@@ -25,8 +26,7 @@ import {
 import { INSTITUTE_INFO } from '../data/institute';
 
 const ABOUT_ROUTES = ['/about', '/director-message', '/prospectus'];
-const FACULTY_ROUTES = [
-  '/faculty',
+const FRANCHISE_ROUTES = [
   '/franchise/apply',
   '/our-centers',
   '/accreditations',
@@ -59,14 +59,13 @@ const NAV_ITEMS = [
   {
     label: 'Courses', to: '/courses', icon: BookOpen
   },
-
+  { label: 'Faculty', to: '/faculty', icon: Users },
   {
     label: 'Franchise',
     to: '/our-centers',
-    icon: Users,
-    matchRoutes: FACULTY_ROUTES,
+    icon: Building2,
+    matchRoutes: FRANCHISE_ROUTES,
     children: [
-      { label: 'Faculty', to: '/faculty' },
       { label: 'Apply For Franchise', to: '/franchise/apply' },
       { label: 'Our Centers', to: '/our-centers' },
       { label: 'Franchise Agreement', to: '/franchise/agreement' },
@@ -74,7 +73,7 @@ const NAV_ITEMS = [
     ],
   },
 
-  { label: 'Admission', to: '/admission' },
+  { label: 'Admission', to: '/admission', icon: GraduationCap },
   { label: 'Gallery', shortLabel: 'Gallery', to: '/gallery', icon: Image },
   { label: 'FAQ', to: '/faq', icon: HelpCircle },
   { label: 'Contact Us', to: '/contact', icon: Phone },

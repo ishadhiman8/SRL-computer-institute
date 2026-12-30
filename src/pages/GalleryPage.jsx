@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
-  Camera,
   ChevronLeft,
   ChevronRight,
   Clock,
   Expand,
-  MapPin,
   Play,
   X,
 } from 'lucide-react';
@@ -53,7 +51,7 @@ const CAMPUS_VIDEOS = [
 ];
 
 export default function GalleryPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const viewParam =
     searchParams.get('view') === 'videos' || searchParams.get('tab') === 'videos'
       ? 'videos'
@@ -91,14 +89,7 @@ export default function GalleryPage() {
       />
 
       <section className="py-10 sm:py-14 bg-white">
-        <div className="px-4 sm:px-6 lg:px-8 space-y-10">
-          {/* Photo vs Video Gallery Mode Switch (rciup.in inspired) */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#cbe2f5] pb-5">
-
-
-
-          </div>
-
+        <div className=" px-4 sm:px-6 lg:px-8">
           {viewParam === 'photos' ? (
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 items-stretch">
               {filtered.map((item, idx) => (
@@ -106,42 +97,22 @@ export default function GalleryPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="group h-full min-w-0 w-full text-left bg-white rounded-2xl border border-[#cbe2f5] overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#11284d]/5 transition-all cursor-pointer flex flex-col"
+                  aria-label={item.title}
+                  className="group relative h-36 sm:h-56 lg:h-64 w-full bg-white rounded-2xl border border-[#cbe2f5] overflow-hidden shadow-xs hover:shadow-xl hover:shadow-[#11284d]/10 transition-all cursor-pointer"
                 >
-                  <div
-                    className={`relative h-32 sm:h-52 lg:h-60 w-full overflow-hidden ${item.contain ? 'bg-white' : 'bg-[#f3f8fd]'
-                      }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className={`w-full h-full ${item.contain
-                        ? 'object-contain p-2 sm:p-4'
-                        : 'object-cover object-[50%_20%] group-hover:scale-105'
-                        } transition-transform duration-500`}
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-[#11284d]/0 group-hover:bg-[#11284d]/35 transition-colors flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity p-2 sm:p-3 rounded-full bg-white text-[#11284d] shadow-lg">
-                        <Expand className="w-4 h-4 sm:w-5 sm:h-5" />
-                      </span>
-                    </div>
-                    <span className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-white/95 text-[#11284d] text-[10px] sm:text-[11px] font-bold">
-                      {item.category}
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className={`w-full h-full ${item.contain
+                      ? 'object-contain p-2 sm:p-4 bg-white'
+                      : 'object-cover object-[50%_20%] group-hover:scale-105'
+                      } transition-transform duration-500`}
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-[#11284d]/0 group-hover:bg-[#11284d]/30 transition-colors flex items-center justify-center">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity p-2 sm:p-3 rounded-full bg-white text-[#11284d] shadow-lg">
+                      <Expand className="w-4 h-4 sm:w-5 sm:h-5" />
                     </span>
-                  </div>
-
-                  <div className="p-3 sm:p-5 flex-1">
-                    <div className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-medium text-[#0e79b8] mb-1">
-                      <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#149bd7] shrink-0" />
-                      <span className="truncate">{item.location}</span>
-                    </div>
-                    <h2 className="font-display font-bold text-xs sm:text-base text-[#11284d] group-hover:text-[#0e79b8] transition-colors leading-snug line-clamp-2">
-                      {item.title}
-                    </h2>
-                    <p className="mt-1 sm:mt-1.5 text-[11px] sm:text-sm text-slate-600 leading-relaxed line-clamp-2 sm:line-clamp-none">
-                      {item.description}
-                    </p>
                   </div>
                 </button>
               ))}

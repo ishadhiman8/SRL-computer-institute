@@ -181,14 +181,14 @@ export default function StudentLoginPage() {
   return (
     <div>
       <PageHeader
-        badge="Student Portal"
+        badge="Student portal"
         title="Student Portal Login"
         subtitle="Sign in with your SRL Enrollment ID or generate your student login credentials."
         breadcrumb="Student Login"
       />
 
       <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className=" px-4 sm:px-6 lg:px-8 space-y-8">
           {loggedInStudent ? (
             /* AUTHENTICATED STUDENT PORTAL DASHBOARD */
             <div className="space-y-6 animate-fade-up">
@@ -317,11 +317,10 @@ export default function StudentLoginPage() {
                           <td className="px-6 py-4 font-bold text-[#0e79b8]">{m.grade}</td>
                           <td className="px-6 py-4">
                             <span
-                              className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                                m.status === 'Completed'
+                              className={`px-2.5 py-1 rounded-full text-xs font-semibold ${m.status === 'Completed'
                                   ? 'bg-emerald-50 text-emerald-700'
                                   : 'bg-[#e6f2fb] text-[#0e79b8]'
-                              }`}
+                                }`}
                             >
                               {m.status}
                             </span>
@@ -438,11 +437,10 @@ export default function StudentLoginPage() {
                         setAuthMode('login');
                         setGenError('');
                       }}
-                      className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                        authMode === 'login'
+                      className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${authMode === 'login'
                           ? 'bg-white text-[#11284d]'
                           : 'text-sky-100 hover:text-white'
-                      }`}
+                        }`}
                     >
                       Student Sign In
                     </button>
@@ -453,11 +451,10 @@ export default function StudentLoginPage() {
                         setLoginError('');
                         setGeneratedSuccess(null);
                       }}
-                      className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                        authMode === 'generate'
+                      className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${authMode === 'generate'
                           ? 'bg-white text-[#11284d]'
                           : 'text-sky-100 hover:text-white'
-                      }`}
+                        }`}
                     >
                       Generate Login
                     </button>

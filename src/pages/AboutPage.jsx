@@ -120,7 +120,7 @@ export default function AboutPage() {
                   title="Student-First Computer Education"
                   subtitle="Dedicated 1:1 computer lab hours, structured notes, and patient faculty guidance."
                 />
-                <div className="mt-4 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <div className="mt-4 space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed text-justify">
                   <p>
                     <strong>{INSTITUTE_INFO.name}</strong>, located at{' '}
                     <strong>{INSTITUTE_INFO.address}</strong> and guided by Director{' '}
@@ -157,7 +157,7 @@ export default function AboutPage() {
                   Our Mission
                 </h3>
               </div>
-              <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed text-justify">
                 <p>
                   To deliver practical, ISO 9001:2015 aligned computer education that equips every
                   learner with real workplace skills and verifiable credentials.
@@ -178,7 +178,7 @@ export default function AboutPage() {
                   Our Vision
                 </h3>
               </div>
-              <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed text-justify">
                 <p>
                   To serve as Maharajaganj’s most trusted digital skill center by pairing academic
                   discipline with modern software, accounting, and coding education.
@@ -195,7 +195,7 @@ export default function AboutPage() {
 
       {/* Institute Highlights Strip */}
       <section className="bg-[#11284d] text-white border-y border-[#b29556]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className=" px-4 sm:px-6 lg:px-8 py-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {INSTITUTE_INFO.stats.map((stat) => (
               <div key={stat.label} className="border-l-2 border-[#c8a762]/70 pl-4">
@@ -212,7 +212,7 @@ export default function AboutPage() {
 
       {/* Why Students Choose SRL */}
       <section className="py-14 bg-white border-b border-[#cbe2f5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className=" px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeading
             align="center"
             badge="Core Strengths"
@@ -234,7 +234,9 @@ export default function AboutPage() {
                   <h3 className="font-display font-bold text-sm sm:text-base text-[#11284d] leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-[11px] sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                  <p className="text-[11px] sm:text-sm text-slate-600 leading-relaxed text-justify">
+                    {item.desc}
+                  </p>
                 </div>
               );
             })}
@@ -244,8 +246,8 @@ export default function AboutPage() {
 
       {/* Our Achievements Section */}
       <section className="py-16 bg-gradient-to-b from-white via-[#f3f8fd]/55 to-white border-b border-[#cbe2f5]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto space-y-3 mb-12">
+        <div className=" px-4 sm:px-6 lg:px-8">
+          <div className="text-center  space-y-3 mb-12">
             <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#e6f2fb] text-[#0e79b8] border border-[#cbe2f5] text-xs font-semibold tracking-wide">
               Our Achievements
             </span>
@@ -253,7 +255,7 @@ export default function AboutPage() {
               Milestones That Reflect{' '}
               <span className="text-[#0e79b8]">Our Commitment</span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed text-justify">
               Through practical 1:1 computer lab sessions and structured faculty mentoring,{' '}
               {INSTITUTE_INFO.name} helps learners build confident technical skills and career
               readiness. Our commitment to quality computer education, online verifiable
@@ -280,7 +282,7 @@ export default function AboutPage() {
                   <h3 className="mt-1 font-display font-bold text-[13px] sm:text-lg text-[#11284d] leading-snug whitespace-nowrap">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-[11px] sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="mt-2 text-[11px] sm:text-sm text-slate-600 leading-relaxed text-justify">
                     {item.desc}
                   </p>
                 </div>
@@ -292,7 +294,7 @@ export default function AboutPage() {
 
       {/* Accreditations & Campus Infrastructure */}
       <section className="py-14 bg-[#f3f8fd]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className=" px-4 sm:px-6 lg:px-8 space-y-10">
           <SectionHeading
             align="center"
             badge="Standards & Infrastructure"
@@ -312,7 +314,9 @@ export default function AboutPage() {
                 <h3 className="font-display font-bold text-xs sm:text-base text-[#11284d] leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">{item.description}</p>
+                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed text-justify">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
@@ -346,7 +350,9 @@ export default function AboutPage() {
                     {facility.title}
                   </h3>
                 </div>
-                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">{facility.text}</p>
+                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed text-justify">
+                  {facility.text}
+                </p>
               </div>
             ))}
           </div>
@@ -355,7 +361,7 @@ export default function AboutPage() {
 
       {/* Growth Milestones & Campus Visit Bar */}
       <section className="py-10 bg-[#11284d] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className=" px-4 sm:px-6 lg:px-8 space-y-8">
           <SectionHeading
             align="center"
             light
@@ -376,7 +382,9 @@ export default function AboutPage() {
                 <h3 className="font-display font-bold text-xs sm:text-base text-white leading-snug">
                   {m.title}
                 </h3>
-                <p className="text-[11px] sm:text-sm text-slate-300 leading-relaxed">{m.description}</p>
+                <p className="text-[11px] sm:text-sm text-slate-300 leading-relaxed text-justify">
+                  {m.description}
+                </p>
               </div>
             ))}
           </div>
