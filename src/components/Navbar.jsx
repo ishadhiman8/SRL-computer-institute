@@ -61,11 +61,12 @@ const NAV_ITEMS = [
   },
 
   {
-    label: 'Faculty',
-    to: '/faculty',
+    label: 'Franchise',
+    to: '/our-centers',
     icon: Users,
     matchRoutes: FACULTY_ROUTES,
     children: [
+      { label: 'Faculty', to: '/faculty' },
       { label: 'Apply For Franchise', to: '/franchise/apply' },
       { label: 'Our Centers', to: '/our-centers' },
       { label: 'Franchise Agreement', to: '/franchise/agreement' },
@@ -141,7 +142,7 @@ export default function Navbar() {
     <header ref={headerRef} className="sticky top-0 z-50 w-full">
       {/* Top Institutional Utility Bar */}
       <div className="bg-[#0a1933] text-slate-100 text-xs border-b border-[#b29556]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">
+        <div className=" px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">
           <div className="min-w-0 flex items-center gap-3 sm:gap-5 truncate">
             <a
               href={`tel:${INSTITUTE_INFO.phone.replace(/\s+/g, '')}`}
@@ -175,7 +176,7 @@ export default function Navbar() {
 
       {/* Main Brand Identity Bar */}
       <div className="bg-white border-b border-[#cbe2f5]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-[60px] flex items-center justify-between gap-2 sm:gap-4">
+        <div className=" px-3 sm:px-6 lg:px-8 h-14 sm:h-[60px] flex items-center justify-between gap-2 sm:gap-4">
           <Link to="/" className="flex items-center gap-2 sm:gap-3 min-w-0 group">
             <img
               src="/images/srl-emblem.png"
